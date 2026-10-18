@@ -52,13 +52,14 @@ const [t1, ...rest] = d.title.split(':'); const t2 = rest.join(':').trim();
 </div>
 
 <style is:global>
-.v-apple{--ap-font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Noto Sans Georgian',system-ui,sans-serif}
+.v-apple{--ap-font:var(--font-body);--ap-head:var(--font-head)}
 .v-apple header:not(.ap-hero){border-bottom:0;position:relative;z-index:30;background:var(--bg)}
 .v-apple header:not(.ap-hero) .wrap{padding-top:10px;padding-bottom:10px}
 .v-apple footer{border-top:0}
 .ap{font-family:var(--ap-font);--ink:#1d1d1f;--paper:#fff;--soft:#f5f5f7;--sub:#6e6e73;--blue:#0071e3;--night:#000;--nightsoft:#161617;--nightsub:#a1a1a6;--sky:#2997ff}
 [data-theme=dark] .ap{--paper:#0b0b0c;--soft:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--blue:#2997ff}
-.ap h1,.ap h2,.ap h3{font-family:var(--ap-font);letter-spacing:-.015em}
+.ap h1,.ap h2,.ap h3,.ap-sub,.bn-v,.ap-nav-title{font-family:var(--ap-head);letter-spacing:0}
+.ap h1,.ap h2,.ap h3,.ap-sub,.bn-v,.ap-nav-title{font-synthesis:none}
 /* local nav */
 .ap-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .ap-nav-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 16px;height:48px}
@@ -102,45 +103,45 @@ const [t1, ...rest] = d.title.split(':'); const t2 = rest.join(':').trim();
 .ap-body>*:not(.md-sec){max-width:760px;margin-left:auto;margin-right:auto;padding:0 20px}
 .ap-body>blockquote{margin:28px auto!important;padding:16px 20px!important;max-width:720px!important;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font-size:.92rem;width:calc(100% - 32px)}
 .ap-body>blockquote p{margin:0}
-.md-sec{padding:64px 20px;background:var(--paper);color:var(--ink);scroll-margin-top:48px}
-.md-sec:nth-of-type(even){background:var(--night);color:#f5f5f7;--sub:var(--nightsub);--soft:var(--nightsoft);--line:#333;--ink:#f5f5f7;--blue:var(--sky);--chip:#1d1d1f}
-.md-sec>*{max-width:760px;margin-left:auto;margin-right:auto}
-.md-sec h2{font-size:clamp(2rem,8vw,3.5rem);line-height:1.08;font-weight:800;margin-top:0;margin-bottom:24px;scroll-margin-top:60px}
-.md-sec:nth-of-type(odd) h2{color:var(--ink)}
-.md-sec:nth-of-type(even) h2{background:linear-gradient(90deg,#fff,#a1a1a6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.md-sec p,.md-sec li{color:var(--ink)}
-.md-sec strong{font-weight:700}
-.md-sec a{color:var(--blue)}
-.md-sec ul{padding-left:1.2em}.md-sec li{margin:6px 0}
-.md-sec li::marker{color:var(--sub)}
-.md-sec table{display:table;table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;margin:24px 0;border-radius:20px;overflow:hidden;background:var(--soft)}
-.md-sec th,.md-sec td{padding:12px 10px;overflow-wrap:anywhere;text-align:left;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:transparent}
-.md-sec th{font-weight:600;color:var(--sub);font-size:.8rem;text-transform:none}
-.md-sec tr:last-child td{border-bottom:0}
-.md-sec td:first-child{font-weight:600}
-/* pros / cons cards */
-.md-sec:has(.md-card){}
-.md-card{background:var(--soft);border-radius:28px;padding:24px 22px;margin:16px auto}
-.md-card-title{margin:0 0 10px;font-size:1.4rem}
-.md-card ul{list-style:none;padding:0;margin:0}
-.md-card li{position:relative;padding-left:30px;margin:10px 0}
-.md-card li::before{position:absolute;left:0;top:0;font-weight:700}
-.md-card[data-label="დადებითი"] .md-card-title{color:#30d158}.md-card[data-label="დადებითი"] li::before{content:"＋";color:#30d158}
-.md-card[data-label="უარყოფითი"] .md-card-title{color:#ff6961}.md-card[data-label="უარყოფითი"] li::before{content:"－";color:#ff6961}
-@media (min-width:860px){.md-sec:has(.md-card){display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;column-gap:16px}.md-sec:has(.md-card)>h2{grid-column:1/-1;max-width:776px;width:100%}.md-card{margin:0}}
-/* verdict + sources */
-.md-sec[data-for="დასკვნა"]>p:first-of-type{font-size:clamp(1.2rem,3.6vw,1.5rem);font-weight:600;line-height:1.45}
-.md-sec[data-for="წყაროები"]{padding:40px 20px;font-size:.85rem}
-.md-sec[data-for="წყაროები"] h2{font-size:1.25rem;background:none;color:var(--sub)!important;-webkit-text-fill-color:currentColor}
-.md-sec[data-for="წყაროები"] li{color:var(--sub)}
-.md-sec td:first-child,.md-sec th:first-child{width:28%}
-@media (min-width:600px){.md-sec th,.md-sec td{padding:14px 16px}}
+.v-apple .md-sec{padding:64px 20px;background:var(--paper);color:var(--ink);scroll-margin-top:48px}
+.v-apple .md-sec:nth-of-type(even){background:var(--night);color:#f5f5f7;--sub:var(--nightsub);--soft:var(--nightsoft);--line:#333;--ink:#f5f5f7;--blue:var(--sky);--chip:#1d1d1f}
+.v-apple .md-sec>*{max-width:760px;margin-left:auto;margin-right:auto}
+.v-apple .md-sec h2{font-size:clamp(2rem,8vw,3.5rem);line-height:1.08;font-weight:800;margin-top:0;margin-bottom:24px;scroll-margin-top:60px}
+.v-apple .md-sec:nth-of-type(odd) h2{color:var(--ink)}
+.v-apple .md-sec:nth-of-type(even) h2{background:linear-gradient(90deg,#fff,#a1a1a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-apple .md-sec p,.v-apple .md-sec li{color:var(--ink)}
+.v-apple .md-sec strong{font-weight:700}
+.v-apple .md-sec a{color:var(--blue)}
+.v-apple .md-sec ul{padding-left:1.2em}.v-apple .md-sec li{margin:6px 0}
+.v-apple .md-sec li::marker{color:var(--sub)}
+.v-apple .md-sec table{display:table;table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;margin:24px 0;border-radius:20px;overflow:hidden;background:var(--soft)}
+.v-apple .md-sec th,.v-apple .md-sec td{padding:12px 10px;overflow-wrap:anywhere;text-align:left;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:transparent}
+.v-apple .md-sec th{font-weight:600;color:var(--sub);font-size:.8rem;text-transform:none}
+.v-apple .md-sec tr:last-child td{border-bottom:0}
+.v-apple .md-sec td:first-child{font-weight:600}
+.v-apple /* pros / cons cards */
+
+.v-apple .md-card{background:var(--soft);border-radius:28px;padding:24px 22px;margin:16px auto}
+.v-apple .md-card-title{margin:0 0 10px;font-size:1.4rem}
+.v-apple .md-card ul{list-style:none;padding:0;margin:0}
+.v-apple .md-card li{position:relative;padding-left:30px;margin:10px 0}
+.v-apple .md-card li::before{position:absolute;left:0;top:0;font-weight:700}
+.v-apple .md-card[data-label="დადებითი"] .md-card-title{color:#30d158}.v-apple .md-card[data-label="დადებითი"] li::before{content:"＋";color:#30d158}
+.v-apple .md-card[data-label="უარყოფითი"] .md-card-title{color:#ff6961}.v-apple .md-card[data-label="უარყოფითი"] li::before{content:"－";color:#ff6961}
+@media (min-width:860px){.v-apple .md-sec:has(.md-card){display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;column-gap:16px}.v-apple .md-sec:has(.md-card)>h2{grid-column:1/-1;max-width:776px;width:100%}.v-apple .md-card{margin:0}}
+.v-apple /* verdict + sources */
+.v-apple .md-sec[data-for="დასკვნა"]>p:first-of-type{font-size:clamp(1.2rem,3.6vw,1.5rem);font-weight:600;line-height:1.45}
+.v-apple .md-sec[data-for="წყაროები"]{padding:40px 20px;font-size:.85rem}
+.v-apple .md-sec[data-for="წყაროები"] h2{font-size:1.25rem;background:none;color:var(--sub)!important;-webkit-text-fill-color:currentColor}
+.v-apple .md-sec[data-for="წყაროები"] li{color:var(--sub)}
+.v-apple .md-sec td:first-child,.v-apple .md-sec th:first-child{width:28%}
+@media (min-width:600px){.v-apple .md-sec th,.v-apple .md-sec td{padding:14px 16px}}
 .ap-end{max-width:760px;margin:0 auto;padding:24px 20px 8px}
-/* reveal */
+.v-apple /* reveal */
 .reveal{opacity:1}
-.js-reveal .reveal,.js-reveal .md-sec>*{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js-reveal .in{opacity:1!important;transform:none!important}
-@media (prefers-reduced-motion:reduce){.dv-open{animation:none}.js-reveal .reveal,.js-reveal .md-sec>*{opacity:1;transform:none;transition:none}}
+.js-reveal .v-apple .reveal,.js-reveal .v-apple .md-sec>*{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js-reveal .v-apple .in{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.dv-open{animation:none}.js-reveal .v-apple .reveal,.js-reveal .v-apple .md-sec>*{opacity:1;transform:none;transition:none}}
 </style>
 <script is:inline>
 (function(){

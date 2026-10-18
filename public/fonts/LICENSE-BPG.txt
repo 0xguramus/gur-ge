@@ -1,0 +1,12 @@
+BPG Mrgvlovani / BPG Mrgvlovani Caps
+Copyright 2006-2012 Vissarion Gougouchvili (Bessarion Paata Gugushvili - BPG), BPG-InfoTech <besarioni@gmail.com>
+
+These web fonts are derived (subset to the Georgian Unicode ranges and converted to WOFF2)
+from the GPL editions "BPG_Mrgvlovani_GPL&GNU.ttf" and "BPG_Mrgvlovani_Caps_GNU&GPL.ttf",
+as distributed in the Debian package fonts-bpg-georgian (2012-5), which states:
+"The fonts have been kindly provided under the GPL by BPG-InfoTech" — License: GPL-2.
+Embedded font license: "May be distributed under the terms of General Public License (GPL).
+http://www.gnu.org/licenses/gpl.html"
+
+Original source fonts: https://packages.debian.org/source/sid/fonts-bpg-georgian
+Full license text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

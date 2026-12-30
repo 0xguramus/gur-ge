@@ -57,6 +57,32 @@ content:
         label: სურათის აღწერა
         type: string
         required: false
+      - name: legacyPath
+        label: ძველი მისამართი
+        description: არასავალდებულო. თუ შეავსებ (მაგ. /rustavi-2-live/), ჩანაწერი ამ მისამართზე გამოქვეყნდება /posts/…-ის ნაცვლად.
+        type: string
+        required: false
+      - name: seoTitle
+        label: SEO სათაური (title)
+        description: არასავალდებულო. საძიებო სისტემებისთვის სრული სათაური, სასურველია 60 სიმბოლომდე.
+        type: string
+        required: false
+      - name: updated
+        label: განახლების თარიღი
+        type: date
+        required: false
+      - name: faq
+        label: ხშირად დასმული კითხვები
+        type: object
+        list: true
+        required: false
+        fields:
+          - name: q
+            label: კითხვა
+            type: string
+          - name: a
+            label: პასუხი
+            type: text
       - name: featured
         label: რჩეული (გამოჩნდეს მთავარ გვერდზე)
         type: boolean

@@ -15,6 +15,11 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // ძველი მისამართი (მაგ. /rustavi-2-live/): თუ მითითებულია, ჩანაწერი ამ მისამართზე ქვეყნდება /posts/<id>/-ის ნაცვლად
+    legacyPath: z.string().optional(),
+    seoTitle: z.string().optional(),
+    updated: z.coerce.date().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 const pages = defineCollection({

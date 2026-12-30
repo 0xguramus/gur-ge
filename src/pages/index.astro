@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'; import PostCard from '../layouts/PostCard.astro';
 import Subscribe from '../components/Subscribe.astro';
 import Img from '../components/Img.astro';
-import { getPosts, CATEGORIES, SITE, fmt, readingTime, rtLabel } from '../lib/site';
+import { postUrl, getPosts, CATEGORIES, SITE, fmt, readingTime, rtLabel } from '../lib/site';
 const posts = await getPosts();
 const featured = posts.filter(p => p.data.featured).slice(0, 3);
 const ICONS = { psychology: '🧠', health: '🌿', business: '📈', notes: '📝' };
@@ -14,7 +14,7 @@ const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k a
     <section>
       <h2 class="sec">რჩეული</h2>
       <div class="feat">{featured.map(p => (
-        <a class="feat-card" href={`/posts/${p.id}/`}>
+        <a class="feat-card" href={postUrl(p)}>
           {p.data.image ? <Img class="feat-img" src={p.data.image} alt={p.data.imageAlt || p.data.title} loading="eager" /> : <div class="feat-img feat-ph" aria-hidden="true">{ICONS[p.data.category]}</div>}
           <div class="feat-body"><div class="meta"><b>{CATEGORIES[p.data.category]}</b> · {fmt(p.data.date)} · {rtLabel(readingTime(p.body))}</div>
           <h3>{p.data.title}</h3><p>{p.data.description}</p></div>

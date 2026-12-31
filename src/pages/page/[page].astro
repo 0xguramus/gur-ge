@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../layouts/PostCard.astro';
+import { getPosts, CATEGORIES } from '../../lib/site';
+export async function getStaticPaths() {
+  const PAGE_SIZE = 20;
+  const all = await getPosts();
+  const totalPages = Math.ceil(all.length / PAGE_SIZE);
+  const paths = [];
+  for (let p = 2; p <= totalPages; p++) {
+    paths.push({
+      params: { page: String(p) },
+      props: { posts: all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE), page: p, totalPages, total: all.length },
+    });
+  }
+  return paths;
+}
+const { posts, page, totalPages, total } = Astro.props;
+---
+<Base title={"ჩანაწერები — გვერდი " + page} description={"genius.ge-ის ჩანაწერების არქივი, გვერდი " + page + " / " + totalPages + "."}>
+  <div class="chips"><a class="chip" href="/">მთავარი</a>{Object.entries(CATEGORIES).map(([k, v]) => <a class="chip" href={"/category/" + k + "/"}>{v}</a>)}</div>
+  <h1>ყველა ჩანაწერი — გვერდი {page}</h1>
+  <p class="meta">გვერდი {page} / {totalPages} · სულ {total} ჩანაწერი</p>
+  {posts.map((p: any) => <PostCard post={p} />)}
+  <nav class="pager" aria-label="გვერდების ნავიგაცია">
+    <a class="chip" href={page === 2 ? "/" : "/page/" + (page - 1) + "/"}>← წინა გვერდი</a>
+    {page < totalPages && <a class="chip active" href={"/page/" + (page + 1) + "/"}>შემდეგი გვერდი →</a>}
+  </nav>
+</Base>
+<style>
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0}
+</style>

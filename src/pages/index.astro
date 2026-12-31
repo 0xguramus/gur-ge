@@ -3,10 +3,13 @@ import Base from '../layouts/Base.astro'; import PostCard from '../layouts/PostC
 import Subscribe from '../components/Subscribe.astro';
 import Img from '../components/Img.astro';
 import { postUrl, getPosts, CATEGORIES, SITE, fmt, readingTime, rtLabel } from '../lib/site';
-const posts = await getPosts();
-const featured = posts.filter(p => p.data.featured).slice(0, 3);
+const allPosts = await getPosts();
+const PAGE_SIZE = 20;
+const posts = allPosts.slice(0, PAGE_SIZE);
+const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
+const featured = allPosts.filter(p => p.data.featured).slice(0, 3);
 const ICONS = { psychology: '🧠', health: '🌿', business: '📈', notes: '📝' };
-const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k as keyof typeof ICONS], list: posts.filter(p => p.data.category === k) }));
+const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k as keyof typeof ICONS], list: allPosts.filter(p => p.data.category === k) }));
 ---
 <Base>
   <p class="meta" style="font-size:1rem;margin:0 0 24px">{SITE.description}</p>
@@ -24,10 +27,10 @@ const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k a
   )}
   <h2 class="sec">კატეგორიები</h2>
   <div class="cats">{cats.map(c => (
-    <a class="cat" href={`/category/${c.k}/`}>
+    <a class="cat" href={"/category/" + c.k + "/"}>
       <span class="cat-ico" aria-hidden="true">{c.icon}</span>
       <span class="cat-name">{c.v}</span>
-      <span class="meta">{c.list.length ? `${c.list.length} ჩანაწერი` : 'მალე'}</span>
+      <span class="meta">{c.list.length ? c.list.length + " ჩანაწერი" : "მალე"}</span>
       {c.list[0] && <span class="cat-last">{c.list[0].data.title}</span>}
     </a>))}
   </div>
@@ -37,14 +40,20 @@ const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k a
     {Object.entries(CATEGORIES).map(([k, v]) => <button class="chip" data-f={k}>{v}</button>)}
   </div>
   <div id="list">{posts.map(p => <PostCard post={p} />)}</div>
-  <p id="empty" class="meta" hidden>ამ კატეგორიაში ჯერ ჩანაწერი არ არის.</p>
+  <p id="empty" class="meta" hidden>ამ გვერდზე ამ კატეგორიის ჩანაწერი არ არის. ნახე კატეგორიის გვერდი ზემოთ.</p>
+  {totalPages > 1 && (
+    <nav class="pager" aria-label="გვერდების ნავიგაცია">
+      <span class="meta">გვერდი 1 / {totalPages} (სულ {allPosts.length} ჩანაწერი)</span>
+      <a class="chip active" href="/page/2/">შემდეგი გვერდი →</a>
+    </nav>
+  )}
   <Subscribe />
   <script is:inline>
     const btns=document.querySelectorAll('#filter .chip');
     btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('active',x===b));let n=0;
       document.querySelectorAll('#list .card').forEach(c=>{const s=b.dataset.f==='all'||c.dataset.cat===b.dataset.f;c.hidden=!s;n+=s});
       document.getElementById('empty').hidden=n>0;});
-  </script>
+  <\/script>
 </Base>
 <style>
 .sec{margin:28px 0 14px;font-size:1.25rem}
@@ -57,7 +66,7 @@ const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k a
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cat{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
 .cat:hover{transform:translateY(-2px);border-color:var(--accent)}
-.cat-ico{font-size:1.5rem}.cat-name{font-weight:700;line-height:1.35}
-.cat-last{font-size:.82rem;color:var(--muted);line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (min-width:700px){.feat-card{grid-template-columns:1.1fr 1fr}.feat-card :global(.feat-img){height:100%}}
+.cat-ico{font-size:1.4rem}.cat-name{font-weight:600;margin-top:4px}.cat-last{font-size:.82rem;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0}
+@media (max-width:560px){.cats{grid-template-columns:1fr}}
 </style>

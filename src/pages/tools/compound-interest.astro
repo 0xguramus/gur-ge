@@ -43,12 +43,12 @@ body[data-mode=grow] .only-goal,body[data-mode=goal] .only-grow{display:none!imp
 </style>
 <style>
 .seg{display:flex;gap:8px;margin:0 0 20px}
-.ci-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ci-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .ci-form label{display:flex;flex-direction:column;font-size:.88rem;color:var(--muted);gap:4px}
 .ci-form input,.ci-form select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;-webkit-appearance:none;appearance:none}
 .ci-form select{padding-left:10px;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
 .ci-form input:focus,.ci-form select:focus{outline:2px solid var(--accent);border-color:transparent}
-.ci-res{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.ci-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
 .ci-res div{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ci-res span{display:block;font-size:.8rem;color:var(--muted);line-height:1.4}.ci-res b{font-size:1.15rem;word-break:break-word;font-variant-numeric:tabular-nums}
 .ci-legend{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}.ci-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}

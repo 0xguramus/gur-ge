@@ -21,6 +21,6 @@ const { posts, page, totalPages, total } = Astro.props;
   <p class="crumbs"><a href="/">მთავარი</a> ›</p>
   <h1>ყველა ჩანაწერი</h1>
   <p class="lead">გვერდი {page} / {totalPages} · სულ {total} ჩანაწერი</p>
-  <div class="posts">{posts.map((p: any) => <PostCard post={p} />)}</div>
+  <div class="posts cards">{posts.map((p: any, i: number) => <PostCard post={p} big={i < 5} />)}</div>
   <Pager page={page} totalPages={totalPages} />
 </Base>

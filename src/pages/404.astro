@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CATEGORIES, CATEGORY_ICONS } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import { CATEGORIES } from '../lib/site';
 ---
 <Base seoTitle="გვერდი ვერ მოიძებნა — genius.ge" title="გვერდი ვერ მოიძებნა" description="სამწუხაროდ, ეს გვერდი ვერ მოიძებნა. დაბრუნდი მთავარ გვერდზე ან გამოიყენე ძიება." noindex>
   <section class="nf">
@@ -10,13 +11,13 @@ import { CATEGORIES, CATEGORY_ICONS } from '../lib/site';
     <form class="nf-s" action="/search/" role="search"><input type="search" name="q" placeholder="რას ეძებდი?" aria-label="საძიებო სიტყვა" enterkeyhint="search" /><button class="chip active">ძიება</button></form>
     <h2 class="sec">ან გადახედე კატეგორიებს</h2>
     <div class="chips" style="justify-content:center">
-      {Object.entries(CATEGORIES).map(([k, v]) => <a class="chip" href={"/category/" + k + "/"}>{CATEGORY_ICONS[k as keyof typeof CATEGORY_ICONS]} {v}</a>)}
+      {Object.entries(CATEGORIES).map(([k, v]) => <a class="cat-pill" data-cat={k} href={"/category/" + k + "/"}><Icon name={k} size={19} />{v}</a>)}
     </div>
   </section>
 </Base>
 <style>
 .nf{text-align:center;padding:20px 0}
-.nf-code{font-family:var(--font-head);font-size:4.5rem;line-height:1;margin:0;color:var(--accent);font-weight:600}
+.nf-code{font-family:var(--font-head);font-size:clamp(5rem,18vw,8rem);line-height:1;margin:0;color:var(--accent);font-weight:700;letter-spacing:-.04em}
 .nf h1{margin:8px 0 12px}
 .nf p:not(.nf-code){color:var(--muted)}
 .nf-s{display:flex;gap:8px;max-width:440px;margin:22px auto 0}

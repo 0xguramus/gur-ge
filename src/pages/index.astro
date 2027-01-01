@@ -81,12 +81,12 @@ const calc = [['loan', 'loan', 'სესხი'], ['compound-interest', 'busine
 .f-sec-b{padding:14px 18px}.f-sec-b .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 5px;font-size:.84rem}
 .f-sec h2{font-size:1.14rem;line-height:1.38;margin:0}
 .f-tools{background:var(--tint);border-radius:var(--r-l);padding:18px}
-.f-tools h2{font-size:1.14rem;margin:0 0 12px;color:var(--fg)}.f-tools h2 a{display:inline-flex;align-items:center;gap:8px}
+.f-tools h2{font-size:1.14rem;margin:0 0 12px;color:var(--fg)}.f-tools h2 a{display:inline-flex;align-items:center;gap:8px;padding:5px 0;margin:-5px 0}
 .f-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .f-t a{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);color:var(--c);border-radius:14px;padding:13px 4px 10px;font-size:.84rem;font-weight:500;line-height:1.3;text-decoration:none;text-align:center;transition:box-shadow .2s}
 .f-t a:hover{box-shadow:var(--shadow)}
 @media (hover:hover){.f-lead:hover :global(picture),.f-sec:hover :global(picture){transform:scale(1.03)}}
-@media (max-width:379px){.cat-name{font-size:.93rem}.cat{padding:13px 12px}.f-t a{font-size:.78rem}}
+@media (max-width:379px){.cat-name{font-size:.93rem}.cat{padding:13px 12px}.f-t{grid-template-columns:1fr 1fr}.f-t a{flex-direction:row;justify-content:center;padding:13px 6px}}
 @media (min-width:700px){.f-d{display:block}.f-side{grid-template-columns:1fr 1fr}.feat .f-body{padding:30px}}
 @media (min-width:1000px){
   .top{grid-template-columns:minmax(0,1fr) 360px;align-items:end;gap:40px;margin:14px 0 30px}.top-s kbd{display:block}

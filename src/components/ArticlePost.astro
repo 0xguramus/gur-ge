@@ -51,9 +51,9 @@ const img = postImage(d.image);
 </article>
 <Share title={d.title} url={url} />
 <Subscribe />
-{related.length > 0 && <section class="related"><h2 class="sec">წაიკითხე შემდეგ</h2><div class="posts">{related.map(p => <PostCard post={p} as="h3" big />)}</div></section>}
+<section class="related">{related.length > 0 && <><h2 class="sec">წაიკითხე შემდეგ</h2><div class="posts">{related.map(p => <PostCard post={p} as="h3" big />)}</div></>}
+<p style="margin:26px 0 0"><a class="chip" href={"/category/" + d.category + "/"}>კატეგორია: {CATEGORIES[d.category]}</a></p></section>
 <Comments />
-<p style="margin:26px 0 0"><a class="chip" href={"/category/" + d.category + "/"}>კატეგორია: {CATEGORIES[d.category]}</a></p>
 {showToc && (
   <script is:inline>
   (function () {
@@ -115,7 +115,7 @@ const img = postImage(d.image);
 .toc a{display:block;padding:6px 0;color:var(--fg);text-decoration:none}.toc a:hover,.toc a.on{color:var(--accent)}.toc a.on{font-weight:600}
 @media (min-width:1240px){
   .toc-rail{position:absolute;left:calc(100% + 40px);top:0;bottom:0;width:calc(50vw - 360px - 40px - 30px);max-width:270px}
-  .toc{position:sticky;top:88px;margin:0;background:none;border-left:2px solid var(--line);border-radius:0;padding:0 0 0 18px;font-size:.92rem;max-height:calc(100vh - 116px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .toc{position:sticky;top:88px;margin:0;background:none;border-left:2px solid var(--line);border-radius:0;padding:0 0 0 18px;font-size:.92rem;max-height:calc(100vh - 116px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .toc summary{padding-top:0}.toc ol{font-size:.9rem;padding-left:18px}.toc a{color:var(--muted);padding:5px 0}.toc a.on{color:var(--fg)}
 }
 .art-tags{margin-top:38px}

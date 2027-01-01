@@ -134,8 +134,8 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
 .post-img{order:2;border-radius:16px;overflow:hidden;background:var(--tint);color:var(--c);aspect-ratio:1;display:grid;place-items:center}
 .post-img picture{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.post-img img{display:block;width:100%;height:100%;object-fit:cover}
 /* ერთი და იგივე თემატური ფოტო ბევრ ჩანაწერს აქვს: სიაში სხვადასხვა ნაწილი ჩანს, რომ არ მეორდებოდეს */
-.cr1{object-position:0 50%;transform:scale(1.25);transform-origin:0 100%}.cr2{object-position:100% 50%;transform:scale(1.25);transform-origin:100% 100%}
-.cr3{object-position:0 50%;transform:scale(1.8);transform-origin:20% 55%}.cr4{object-position:100% 50%;transform:scale(1.8);transform-origin:80% 55%}.cr5{transform:scale(-1.45,1.45);transform-origin:50% 75%}
+.cr1{object-position:100% 50%;transform:scale(1.8);transform-origin:82% 55%}.cr2{object-position:0 50%;transform:scale(1.75);transform-origin:12% 60%}
+.cr3{object-position:100% 50%;transform:scale(1.25);transform-origin:100% 100%}.cr4{object-position:0 50%;transform:scale(1.25);transform-origin:0 100%}.cr5{transform:scale(-1.45,1.45);transform-origin:50% 75%}
 .post .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin:0 0 5px;line-height:1.45;font-size:.83rem}
 .post-t{font-weight:600;font-size:1.05rem;line-height:1.42;letter-spacing:0;margin:0;text-wrap:pretty;transition:color .15s}
 .post-t a{color:inherit;text-decoration:none}.post-t a::after{content:'';position:absolute;inset:0}
@@ -165,7 +165,7 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
   .posts.cards:not(.home)>.post:nth-child(-n+2) .post-t{font-size:1.38rem}
   .posts.cards>.post:nth-child(n+6){grid-template-columns:minmax(0,1fr) 84px}
   .posts.home{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 26px}
-  .posts.home>.post:nth-child(-n+4){grid-column:span 3}.posts.home>.post:nth-child(-n+4) .post-t{font-size:1.06rem;line-height:1.42}.posts.home>.post:nth-child(-n+4) .post-d{display:none}
+  .posts.home>.post:nth-child(-n+4){grid-column:span 3}.posts.home>.post:nth-child(-n+4) .post-t{font-size:1.06rem;line-height:1.42}.posts.home>.post:nth-child(-n+4) .post-d,.posts.home .d-date{display:none!important}
   .posts.home>.post:nth-child(n+5){grid-column:span 6;grid-template-columns:minmax(0,1fr) 104px;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
   .posts.home>.post:nth-child(5) .post-img{order:2;aspect-ratio:1;border-radius:16px}.posts.home>.post:nth-child(5) .post-t{font-size:1.05rem}
 }

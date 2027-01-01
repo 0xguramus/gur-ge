@@ -68,6 +68,7 @@ const popular = (await getTags()).slice(0, 10);
 .s-form input{width:100%;font:inherit;font-size:17px;min-height:60px;padding:8px 20px 8px 54px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
 .s-form input:focus{outline:3px solid var(--accent);outline-offset:-1px;border-color:transparent}
 #info{margin:14px 4px 0;min-height:1.7em}
-#flt{margin:10px 0 4px}#flt .chip span{opacity:.65;font-weight:400}
+#flt{margin:10px 0 4px}#flt .chip span{opacity:.7;font-weight:400}
+@media (max-width:640px){#flt{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px;scrollbar-width:none}#flt::-webkit-scrollbar{display:none}#flt .chip{flex:none}}
 .posts{grid-template-columns:minmax(0,1fr)!important}
 </style>

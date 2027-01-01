@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getTags } from '../lib/site';
+import { getTags, CATEGORIES } from '../lib/site';
 const popular = (await getTags()).slice(0, 10);
 ---
 <Base title="ძიება" description="მოძებნე ჩანაწერები genius.ge-ზე.">
@@ -10,11 +10,14 @@ const popular = (await getTags()).slice(0, 10);
     <input id="q" name="q" type="search" placeholder="მაგალითად: ძილი, თმის მოვლა" aria-label="საძიებო სიტყვა" autocomplete="off" enterkeyhint="search" />
   </form>
   <p id="info" class="meta" role="status"></p>
-  <div id="res" class="posts"></div>
+  <div id="flt" class="chips" role="group" aria-label="კატეგორიები" hidden></div>
+  <div id="res" class="posts" data-ck={JSON.stringify(Object.fromEntries(Object.entries(CATEGORIES).map(([k, v]) => [v, k])))}></div>
   <section id="pop"><h2 class="sec">ხშირი თემები</h2><div class="chips">{popular.map(t => <a class="chip" href={`/tags/${t.slug}/`}>{t.name}</a>)}</div></section>
   <script is:inline>
   (function(){
-    const $=id=>document.getElementById(id),q=$('q'),res=$('res'),info=$('info'),pop=$('pop');let idx=null,failed=false;
+    const $=id=>document.getElementById(id),q=$('q'),res=$('res'),info=$('info'),pop=$('pop'),flt=$('flt');let idx=null,failed=false,cat='',lastV='';
+    const CK=JSON.parse($('res').dataset.ck);
+    flt.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;go();const a=flt.querySelector('.active');if(a)a.focus()};
     const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const norm=s=>(s||'').toLowerCase();
     // ლათინურით აკრეფილი ქართული: dzili → ძილი
@@ -36,7 +39,8 @@ const popular = (await getTags()).slice(0, 10);
       let s=Math.max(0,i-60);if(s)s=b.indexOf(' ',s)+1;let e=b.indexOf(' ',i+110);if(e<0)e=b.length;return (s?'…':'')+hl(b.slice(s,e),words)+(e<b.length?'…':'')}
     function go(){const v=q.value.trim();history.replaceState(null,'',v?'?q='+encodeURIComponent(v):location.pathname);
       if(failed)return;
-      if(!v){res.innerHTML='';info.textContent='';pop.hidden=false;return}
+      if(v!==lastV){cat='';lastV=v}
+      flt.hidden=true;if(!v){res.innerHTML='';info.textContent='';pop.hidden=false;return}
       if(!idx){info.textContent='იტვირთება…';return}
       const words=norm(v).split(/\s+/).filter(Boolean).map(forms);
       const find=()=>idx.map(p=>{const T=norm(p.t),D=norm(p.d),G=norm(p.g.join(' ')),B=norm(p.b);let s=0;
@@ -44,9 +48,14 @@ const popular = (await getTags()).slice(0, 10);
         .filter(Boolean).sort((a,b)=>b.s-a.s);
       inner=false;let hits=find();if(!hits.length){inner=true;hits=find()}
       pop.hidden=hits.length>0;
+      // ფილტრი კატეგორიებით, როცა შედეგები ერთზე მეტშია
+      const by=new Map();hits.forEach(({p})=>by.set(p.c,(by.get(p.c)||0)+1));
+      flt.hidden=by.size<2;
+      flt.innerHTML=by.size<2?'':[['',hits.length],...[...by].sort((a,b)=>b[1]-a[1])].map(([c,n])=>`<button type="button" class="chip${c===cat?' active':''}" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c||'ყველა')} <span>${n}</span></button>`).join('');
+      if(cat)hits=hits.filter(({p})=>p.c===cat);
       info.textContent=hits.length?'ნაპოვნია '+hits.length+' ჩანაწერი':'„'+v+'“ ვერ მოიძებნა. სცადე უფრო მოკლე ან სხვა სიტყვა.';
       res.innerHTML=hits.map(({p})=>{const sn=words.some(w=>has(norm(p.t)+' '+norm(p.d),w))?hl(p.d,words):snippet(p.b,words)||esc(p.d);
-        return `<article class="post no-img"><div><p class="meta"><b>${esc(p.c)}</b> · ${esc(p.dt)}</p><h2 class="post-t"><a href="${esc(p.u)}">${hl(p.t,words)}</a></h2><p class="post-d" style="display:block">${sn}</p></div></article>`}).join('');}
+        return `<article class="post no-img"><div><p class="meta"><span class="cat-l" data-cat="${CK[p.c]||'notes'}">${esc(p.c)}</span><span>${esc(p.dt)}</span></p><h2 class="post-t"><a href="${esc(p.u)}">${hl(p.t,words)}</a></h2><p class="post-d" style="display:block">${sn}</p></div></article>`}).join('');}
     q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',go);go();
     fetch('/search.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{idx=d;go()}).catch(()=>{failed=true;info.textContent='ძიება ახლა ვერ ჩაიტვირთა. გვერდი განაახლე და ხელახლა სცადე.'});
     if(!q.value&&matchMedia('(pointer:fine)').matches)q.focus();
@@ -55,8 +64,10 @@ const popular = (await getTags()).slice(0, 10);
 </Base>
 <style>
 .s-form{position:relative;margin:0 0 10px}
-.s-form svg{position:absolute;left:15px;top:50%;width:21px;height:21px;margin-top:-10.5px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;pointer-events:none}
-.s-form input{width:100%;font:inherit;font-size:17px;min-height:54px;padding:8px 14px 8px 47px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg)}
+.s-form svg{position:absolute;left:19px;top:50%;width:21px;height:21px;margin-top:-10.5px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;pointer-events:none}
+.s-form input{width:100%;font:inherit;font-size:17px;min-height:60px;padding:8px 20px 8px 54px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
 .s-form input:focus{outline:3px solid var(--accent);outline-offset:-1px;border-color:transparent}
-#info{margin:0;min-height:1.7em}
+#info{margin:14px 4px 0;min-height:1.7em}
+#flt{margin:10px 0 4px}#flt .chip span{opacity:.65;font-weight:400}
+.posts{grid-template-columns:minmax(0,1fr)!important}
 </style>

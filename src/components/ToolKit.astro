@@ -2,24 +2,25 @@
 // Shared styles + helpers for calculators: window.GT.{fmtN, num, state, copy}
 ---
 <style is:global>
-.tool-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.tool-form label{display:flex;flex-direction:column;font-size:.88rem;color:var(--muted);gap:4px}
-.tool-form input,.tool-form select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;-webkit-appearance:none;appearance:none}
-.tool-form select{padding-left:10px;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+.tool-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--shadow)}
+.tool-form label{display:flex;flex-direction:column;font-size:.92rem;font-weight:500;color:var(--muted);line-height:1.4;gap:7px}
+.tool-form input,.tool-form select{font:inherit;font-size:17px;font-weight:500;color:var(--fg);background-color:var(--chip);border:1px solid transparent;border-radius:13px;min-height:50px;padding:10px 14px;width:100%;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+.tool-form input:hover,.tool-form select:hover{border-color:var(--line)}
+.tool-form select{padding-left:14px;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 19px) 55%,calc(100% - 14px) 55%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
 .tool-form input:focus,.tool-form select:focus{outline:2px solid var(--accent);border-color:transparent}
 .tool-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.tool-res>div{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tool-res span{display:block;font-size:.8rem;color:var(--muted);line-height:1.4}.tool-res b{font-size:1.15rem;word-break:break-word;font-variant-numeric:tabular-nums}
-.tool-res .hl b{color:var(--accent)}
-.tool-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.tool-res>div{background:var(--chip);border-radius:var(--r);padding:16px 18px}
+.tool-res span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4;margin-bottom:3px}.tool-res b{font-weight:700;font-size:1.3rem;line-height:1.3;word-break:break-word;font-variant-numeric:tabular-nums}
+.tool-res .hl{background:color-mix(in srgb,var(--accent) calc(var(--mix) + 3%),var(--card))}.tool-res .hl b{color:var(--accent)}
+.tool-table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:10px 0}
 .tool-table table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
-.tool-table th,.tool-table td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-.tool-table th{background:var(--chip);font-weight:500}.tool-table th:first-child,.tool-table td:first-child{text-align:left}
+.tool-table th,.tool-table td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tool-table th{background:var(--chip);font-weight:600}.tool-table th:first-child,.tool-table td:first-child{text-align:left}
 .tool-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--chip);margin:6px 0}
 .tool-bar i{display:block;height:100%}
 details.more{margin:12px 0}details.more summary{cursor:pointer;padding:8px 0;color:var(--accent)}
 /* ტელეფონზე მოკლე რიცხვითი ველები ორ სვეტად რჩება, ჩამოსაშლელი სიები კი მთელ სიგანეს იკავებს */
-@media (max-width:560px){.tool-form{padding:14px;gap:12px}.tool-form label:has(select):not(.half){grid-column:1/-1}.tool-form label{justify-content:flex-end}.tool-res{gap:10px}.tool-res>div{padding:11px 12px}.tool-res b{font-size:1.06rem}}
+@media (max-width:560px){.tool-form{padding:16px;gap:14px 12px;border-radius:22px}.tool-form label:has(select):not(.half){grid-column:1/-1}.tool-form label{justify-content:flex-end}.tool-res{gap:10px}.tool-res>div{padding:13px 14px}.tool-res b{font-size:1.12rem}}
 </style>
 <script is:inline>
 window.GT={

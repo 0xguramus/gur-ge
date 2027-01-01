@@ -1,16 +1,18 @@
 ---
 import { SITE, CATEGORIES } from '../lib/site';
 import { CF_ANALYTICS_TOKEN } from '../lib/config';
-// wide: მთავარი და სიების გვერდები (1080px); ჩვეულებრივ 720px — კითხვისთვის მოსახერხებელი სიგანე
+import Icon from '../components/Icon.astro';
+// wide: მთავარი და სიების გვერდები (1160px); ჩვეულებრივ 720px — კითხვისთვის მოსახერხებელი სიგანე
 const { title, description = SITE.description, image, variant = 'default', seoTitle, ogType = 'website', jsonLd, noindex = false, wide = false } = Astro.props;
 const ogImage = new URL(image || '/images/og-default.png', Astro.site ?? Astro.url).href;
 const full = seoTitle || (title ? `${title} — ${SITE.title}` : SITE.title);
 const here = Astro.url.pathname;
 const nav = [
-  ...Object.entries(CATEGORIES).map(([k, v]) => ({ href: `/category/${k}/`, label: v as string })),
-  { href: '/tools/', label: 'ხელსაწყოები' },
-  { href: '/about/', label: 'ჩემ შესახებ' },
+  ...Object.entries(CATEGORIES).map(([k, v]) => ({ href: `/category/${k}/`, label: v as string, icon: k })),
+  { href: '/tools/', label: 'ხელსაწყოები', icon: 'tools' },
+  { href: '/about/', label: 'ჩემ შესახებ', icon: 'notes' },
 ];
+const calc = [['loan', 'სესხი და იპოთეკა'], ['compound-interest', 'რთული პროცენტი'], ['bmi-calories', 'BMI და კალორიები'], ['margin', 'მარჟა და ფასი']];
 const current = (href: string) => here === href ? 'page' : here.startsWith(href) ? 'true' : undefined;
 ---
 <!doctype html>
@@ -24,15 +26,15 @@ const current = (href: string) => here === href ? 'page' : here.startsWith(href)
 <meta property="og:type" content={ogType} /><meta property="og:site_name" content={SITE.title} /><meta property="og:locale" content="ka_GE" /><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />
 <meta property="og:title" content={full} /><meta property="og:description" content={description} />
 {ogImage && <meta property="og:image" content={ogImage} />}{ogImage && <meta property="og:image:width" content="1200" />}{ogImage && <meta property="og:image:height" content="630" />}{ogImage && <meta name="twitter:card" content="summary_large_image" />}<meta name="twitter:title" content={full} />{ogImage && <meta name="twitter:image" content={ogImage} />}<meta name="twitter:description" content={description} />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#fbfaf7" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#fcfbf9" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
-<link rel="preload" href="/fonts/bpg-mrgvlovani.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/bpg-mrgvlovani-caps.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/firago-ka-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/firago-ka-700.woff2" as="font" type="font/woff2" crossorigin />
 <script is:inline>
   window.setTheme = function (t) {
     document.documentElement.dataset.theme = t;
-    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#141416' : '#fbfaf7';
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#121215' : '#fcfbf9';
   };
   (function () {
     var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -40,98 +42,162 @@ const current = (href: string) => here === href ? 'page' : here.startsWith(href)
   })();
 </script>
 <style is:global>
-/* BPG Mrgvlovani (GPL edition, BPG-InfoTech) — self-hosted, Georgian ranges only; Latin & digits use the system font */
-@font-face{font-family:'BPG Mrgvlovani';src:url('/fonts/bpg-mrgvlovani.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+10A0-10FF,U+2D00-2D2F,U+1C90-1CBF}
-@font-face{font-family:'BPG Mrgvlovani Caps';src:url('/fonts/bpg-mrgvlovani-caps.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+10A0-10FF,U+2D00-2D2F,U+1C90-1CBF}
-:root{--sys:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial;--font-body:'BPG Mrgvlovani',var(--sys),'Noto Sans Georgian',sans-serif;--font-head:'BPG Mrgvlovani Caps',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans Georgian',sans-serif}
-:root{color-scheme:light;--bg:#fbfaf7;--fg:#1d1d1f;--muted:#65656b;--card:#fff;--line:#e7e4dd;--accent:#b4475b;--on-accent:#fff;--chip:#f3eee6;--mark:#f8dfa6}
-[data-theme=dark]{color-scheme:dark;--bg:#141416;--fg:#ececee;--muted:#a8a8b0;--card:#1d1d21;--line:#2f2f36;--accent:#e98399;--on-accent:#1b1014;--chip:#26262b;--mark:#5c4717}
+/* FiraGO (SIL OFL 1.1): ქართული და ლათინური ერთი შრიფტით, ოთხი ნამდვილი სისქით. ლიცენზია: /fonts/LICENSE-FiraGO.txt */
+@font-face{font-family:FiraGO;src:url('/fonts/firago-ka-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+10A0-10FF}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-la-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2012-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-ka-500.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+10A0-10FF}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-la-500.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2012-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-ka-600.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+10A0-10FF}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-la-600.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2012-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-ka-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+10A0-10FF}
+@font-face{font-family:FiraGO;src:url('/fonts/firago-la-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2012-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191-2193,U+2212}
+
+:root{--sys:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial;--font-body:FiraGO,var(--sys),'Noto Sans Georgian',sans-serif;--font-head:var(--font-body)}
+:root{color-scheme:light;--bg:#fcfbf9;--fg:#1a191e;--muted:#62606b;--card:#fff;--line:#e8e5df;--accent:#ab3b53;--on-accent:#fff;--chip:#f4f1ec;--mark:#fbe3a6;--r-s:12px;--r:18px;--r-l:26px;--shadow:0 1px 2px rgba(30,20,20,.04),0 10px 28px -14px rgba(30,20,20,.18);--mix:9%}
+[data-theme=dark]{color-scheme:dark;--bg:#121215;--fg:#f0eff3;--muted:#a9a7b3;--card:#1b1b20;--line:#2c2c34;--accent:#f08da2;--on-accent:#23090f;--chip:#232329;--mark:#5f4a18;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.7);--mix:15%}
+/* თითო კატეგორიას თავისი ფერი აქვს: --c ტექსტისა და ხატულისთვის, --tint ფონისთვის */
+[data-cat]{--c:var(--accent);--tint:color-mix(in srgb,var(--c) var(--mix),var(--card))}
+[data-cat=psychology]{--c:#6450c4}[data-cat=health]{--c:#22734e}[data-cat=business]{--c:#9a560c}[data-cat=tools]{--c:#1f6391}
+[data-theme=dark] [data-cat=psychology]{--c:#b3a6ff}[data-theme=dark] [data-cat=health]{--c:#7bd3a4}[data-theme=dark] [data-cat=business]{--c:#f2b56d}[data-theme=dark] [data-cat=tools]{--c:#86c5ee}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px;interpolate-size:allow-keywords}
+::selection{background:var(--accent);color:var(--on-accent)}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+  details::details-content{block-size:0;overflow-y:clip;transition:content-visibility .24s allow-discrete,block-size .24s ease}
+  details[open]::details-content{block-size:auto}
+}
 body{overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 body>main{flex:1 0 auto;width:100%}
 img,svg,video,table{max-width:100%}
-body{margin:0;font-family:var(--font-body);line-height:1.75;font-size:17px}
-a{color:var(--accent)}.prose a,.wx a{overflow-wrap:anywhere;text-underline-offset:.18em;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+body{margin:0;font-family:var(--font-body);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--accent)}.prose a,.wx a{overflow-wrap:anywhere;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}.prose a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.wrap.wide{max-width:1120px}
+.wrap.wide{max-width:1200px}
 /* header: ჩამოსქროლვისას იმალება, უკან სქროლვისას ბრუნდება */
-.site-head{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .22s ease}
+.site-head{position:sticky;top:0;z-index:40;background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);transition:transform .22s ease}
 .head-away .site-head{transform:translateY(-101%)}
 @media (prefers-reduced-motion:reduce){.site-head{transition:none}}
-.site-head .wrap{display:flex;align-items:center;gap:4px;min-height:58px}
-.logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:var(--fg);text-decoration:none;margin-right:auto;padding:6px 0}
+.site-head .wrap{display:flex;align-items:center;gap:6px;min-height:64px}
+.logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;color:var(--fg);text-decoration:none;margin-right:auto;padding:6px 0;line-height:1.3}
 .logo span{color:var(--accent)}
-.site-nav{display:flex;align-items:center;gap:2px;font-size:.92rem}
-.site-nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:8px 9px;border-radius:10px}
+.site-nav{display:flex;align-items:center;gap:2px;font-size:.93rem;font-weight:500}
+.site-nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s}
 .site-nav a:hover{color:var(--fg);background:var(--chip)}
-.site-nav a[aria-current]{color:var(--accent)}
-.icon-btn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--fg);cursor:pointer;padding:0}
+.site-nav a[aria-current]{color:var(--fg);background:var(--chip)}
+.icon-btn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--fg);cursor:pointer;padding:0;transition:background .15s}
 .icon-btn:hover{background:var(--chip)}
 .icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .i-sun,[data-theme=dark] .i-moon,.i-close,#menu[aria-expanded=true] .i-open{display:none}
 [data-theme=dark] .i-sun,#menu[aria-expanded=true] .i-close{display:block}
-#menu{display:none}
-@media (max-width:1139px){
+#menu,.nav-i{display:none}
+@media (max-width:1079px){
   #menu{display:inline-grid;margin-right:-10px}
-  .site-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);font-size:1.05rem}
+  .site-head .wrap{min-height:58px}.logo{font-size:1.5rem}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:10px 12px 16px;background:var(--bg);border-bottom:1px solid var(--line);border-radius:0 0 22px 22px;box-shadow:0 26px 40px -20px rgba(0,0,0,.35);font-size:1.06rem}
   .site-nav.open{display:flex}
-  .site-nav a{color:var(--fg);padding:13px 4px;border-radius:0;border-bottom:1px solid var(--line)}
-  .site-nav a:last-child{border-bottom:0}
-  .site-nav a:hover{background:none}
+  .site-nav a{display:flex;align-items:center;gap:13px;color:var(--fg);padding:8px;border-radius:14px}
+  .nav-i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--c)}
 }
-main{padding:28px 0 64px}
-h1,h2,h3{overflow-wrap:break-word;font-family:var(--font-head);font-weight:600;font-synthesis:none;line-height:1.35;letter-spacing:.01em;text-wrap:balance}
-h1{font-size:clamp(1.5rem,1.2rem + 1.6vw,2.05rem);margin:0 0 14px}
+main{padding:34px 0 72px}
+h1,h2,h3{overflow-wrap:break-word;font-family:var(--font-head);font-weight:700;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(1.62rem,1.2rem + 1.9vw,2.5rem);line-height:1.25;margin:0 0 14px}
 button,input,select,textarea{font-family:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;background:var(--chip);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:4px 15px;font-size:.9rem;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit}
-.chip:hover{border-color:var(--accent)}
-.chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.meta{font-size:.86rem;color:var(--muted)}.meta b{color:var(--accent);font-weight:500}.meta a{text-decoration:none}.meta a:hover{text-decoration:underline}
-.crumbs{font-size:.88rem;color:var(--muted);margin:0 0 10px}.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}.crumbs a:hover{text-decoration:underline}
-.lead{color:var(--muted);margin:0 0 22px}
-.sec{font-size:1.2rem;margin:36px 0 14px}
-.example{display:inline-block;font-size:.75rem;background:#f5d9a8;color:#5a3d00;border-radius:6px;padding:0 8px;margin-left:6px}
-mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
-/* ჩანაწერების სია: პატარა სურათი და სათაური ერთ რიგში */
-.posts{display:grid;gap:0 36px}
-.post{position:relative;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:42px;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:4px 16px;font-size:.92rem;font-weight:500;line-height:1.3;text-decoration:none;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.chip:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--chip)}
+.chip.active{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.meta{font-size:.88rem;color:var(--muted)}.meta a{text-decoration:none}.meta a:hover{text-decoration:underline}
+/* კატეგორიის ნიშანი: ფერადი წერტილი და სახელი */
+.cat-l{display:inline-flex;align-items:center;gap:7px;color:var(--c);font-weight:600}
+.cat-l::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.cat-pill{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:3px 14px 3px 9px;border-radius:999px;background:var(--tint);color:var(--c);font-size:.88rem;font-weight:600;text-decoration:none;line-height:1.3}
+.cat-pill:hover{background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.crumbs{font-size:.9rem;color:var(--muted);margin:0 0 10px}.crumbs a{display:inline-block;padding:4px 0;color:inherit;text-decoration:none}.crumbs a:hover{color:var(--fg);text-decoration:underline}
+.lead{color:var(--muted);margin:0 0 26px;font-size:1.06rem}
+.sec{font-size:clamp(1.28rem,1.15rem + .6vw,1.6rem);margin:48px 0 18px}
+.page-head{display:flex;align-items:center;gap:16px;margin:0 0 30px}
+.page-head h1{margin:0}.page-head p{margin:2px 0 0}
+.page-i{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:var(--tint);color:var(--c)}
+.example{display:inline-block;font-size:.75rem;font-weight:600;background:#fbe3b4;color:#5a3d00;border-radius:999px;padding:1px 9px}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+/* ჩანაწერების სია: მწკრივი (სურათი მარჯვნივ) და ბარათი (დიდი სურათი ზემოთ) */
+.posts{display:grid;gap:0 32px}
+.post{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;align-items:start;padding:17px 0;border-bottom:1px solid var(--line)}
 .post.no-img{grid-template-columns:minmax(0,1fr)}
-.post-img{border-radius:10px;overflow:hidden;background:var(--chip);aspect-ratio:4/3;display:grid;place-items:center;font-size:1.7rem}
-.post-img picture{display:block;width:100%;height:100%}.post-img img{display:block;width:100%;height:100%;object-fit:cover}
-.post .meta{margin:0 0 3px;line-height:1.45;font-size:.82rem}
-.post-t{font-family:var(--font-body);font-synthesis:weight;font-weight:600;font-size:1.02rem;line-height:1.45;letter-spacing:0;margin:0;text-wrap:pretty}
+.post-img{order:2;border-radius:16px;overflow:hidden;background:var(--tint);color:var(--c);aspect-ratio:1;display:grid;place-items:center}
+.post-img picture{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.post-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* ერთი და იგივე თემატური ფოტო ბევრ ჩანაწერს აქვს: სიაში სხვადასხვა ნაწილი ჩანს, რომ არ მეორდებოდეს */
+.cr1{object-position:0 50%;transform:scale(1.25);transform-origin:0 100%}.cr2{object-position:100% 50%;transform:scale(1.25);transform-origin:100% 100%}
+.cr3{object-position:0 50%;transform:scale(1.8);transform-origin:20% 55%}.cr4{object-position:100% 50%;transform:scale(1.8);transform-origin:80% 55%}.cr5{transform:scale(-1.45,1.45);transform-origin:50% 75%}
+.post .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin:0 0 5px;line-height:1.45;font-size:.83rem}
+.post-t{font-weight:600;font-size:1.05rem;line-height:1.42;letter-spacing:0;margin:0;text-wrap:pretty;transition:color .15s}
 .post-t a{color:inherit;text-decoration:none}.post-t a::after{content:'';position:absolute;inset:0}
-.post:hover .post-t{color:var(--accent)}
-.post:focus-within{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}.post:focus-within a:focus-visible{outline:0}.post:not(:has(:focus-visible)){outline:0}
-.post-d{display:none;margin:5px 0 0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.post:focus-within{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}.post:focus-within a:focus-visible{outline:0}.post:not(:has(:focus-visible)){outline:0}
+.post-d{display:none;margin:7px 0 0;color:var(--muted);font-size:.94rem;line-height:1.55}
 .post .d-date{display:none}
-@media (min-width:600px){.post{grid-template-columns:148px minmax(0,1fr);gap:18px;padding:18px 0}.post-t{font-size:1.08rem}.post-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.post .d-date{display:inline}}
-@media (min-width:980px){.wide .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.more-btn{display:flex;margin:22px auto 0;justify-content:center;min-height:46px;padding:4px 26px}
+@media (hover:hover){.post:hover .post-t{color:var(--c)}.post:hover .post-img picture{transform:scale(1.05)}}
+@media (min-width:700px){
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .post{grid-template-columns:minmax(0,1fr) 104px}
+}
+/* პირველი ჩანაწერები ბარათებად */
+@media (min-width:700px){
+  .posts.cards>.post:nth-child(-n+2){grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding:0 0 30px;border-bottom:0}
+  .posts.cards>.post:nth-child(-n+2) .post-img{order:0;aspect-ratio:16/10;border-radius:var(--r)}
+  .posts.cards>.post:nth-child(-n+2) .post-t{font-size:1.2rem;line-height:1.38}
+  .posts.cards>.post:nth-child(-n+2) .post-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .posts.cards>.post:nth-child(-n+2) .d-date{display:inline}
+}
+@media (min-width:1000px){
+  .posts.cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .posts.cards>.post{grid-column:span 2}
+  .posts.cards:not(.home)>.post:nth-child(-n+2){grid-column:span 3}.posts.cards:not(.home)>.post:nth-child(-n+2) .post-t{font-size:1.38rem}
+  .posts.cards>.post:nth-child(-n+5){grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding:0 0 30px;border-bottom:0}
+  .posts.cards>.post:nth-child(-n+5) .post-img{order:0;aspect-ratio:16/10;border-radius:var(--r)}
+  .posts.cards>.post:nth-child(-n+5) .post-t{font-size:1.16rem;line-height:1.38}
+  .posts.cards:not(.home)>.post:nth-child(-n+2) .post-t{font-size:1.38rem}
+  .posts.cards>.post:nth-child(n+6){grid-template-columns:minmax(0,1fr) 84px}
+  .posts.home{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 26px}
+  .posts.home>.post:nth-child(-n+4){grid-column:span 3}.posts.home>.post:nth-child(-n+4) .post-t{font-size:1.06rem;line-height:1.42}.posts.home>.post:nth-child(-n+4) .post-d{display:none}
+  .posts.home>.post:nth-child(n+5){grid-column:span 6;grid-template-columns:minmax(0,1fr) 104px;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .posts.home>.post:nth-child(5) .post-img{order:2;aspect-ratio:1;border-radius:16px}.posts.home>.post:nth-child(5) .post-t{font-size:1.05rem}
+}
+.more-btn{display:flex;margin:30px auto 0;justify-content:center;min-height:50px;padding:4px 30px}
 /* სტატია */
-.hero{margin:18px 0 22px}.hero picture{display:block}.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:14px;background:var(--chip)}
-.prose{font-size:1.04rem;line-height:1.85}
+.hero{margin:26px 0 30px}.hero picture{display:block}.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:var(--r);background:var(--chip)}
+.prose{font-size:1.1rem;line-height:1.78}
 .prose>:first-child{margin-top:0}.prose p{margin:0 0 1.15em}
-.prose h2{font-size:1.38rem;margin:1.9em 0 .6em}.prose h3{font-size:1.12rem;margin:1.6em 0 .5em}
-.prose ul,.prose ol{padding-left:1.35em;margin:0 0 1.2em}.prose li{margin:.35em 0}.prose li::marker{color:var(--accent)}
-.prose table{width:100%;max-width:100%;border-collapse:collapse;font-size:.94rem;display:block;overflow-x:auto;margin:0 0 1.3em}.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}.prose th{background:var(--chip)}.prose img{max-width:100%}.prose blockquote{border-left:3px solid var(--accent);margin:0 0 1.3em;padding:2px 0 2px 16px;color:var(--muted)}.prose blockquote p:last-child{margin:0}
-.note{background:var(--chip);border:1px dashed var(--accent);border-radius:12px;padding:12px 16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}.tag{display:inline-flex;align-items:center;min-height:34px;font-size:.86rem;color:var(--muted);text-decoration:none;background:var(--chip);border-radius:999px;padding:2px 13px}.tag:hover{color:var(--accent)}
+.prose strong{font-weight:600}
+.prose h2{font-size:clamp(1.34rem,1.2rem + .7vw,1.66rem);margin:2em 0 .6em}.prose h3{font-size:1.2rem;margin:1.7em 0 .5em}
+.prose ul,.prose ol{padding-left:1.35em;margin:0 0 1.25em}.prose li{margin:.45em 0;padding-left:.2em}.prose li::marker{color:var(--accent);font-weight:600}
+.prose table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.5;display:block;overflow-x:auto;margin:0 0 1.5em}.prose th,.prose td{border-bottom:1px solid var(--line);padding:11px 13px;text-align:left}.prose th{background:var(--chip);font-weight:600}.prose th:first-child{border-radius:var(--r-s) 0 0 0}.prose th:last-child{border-radius:0 var(--r-s) 0 0}
+.prose img{max-width:100%}
+.prose blockquote{background:color-mix(in srgb,var(--accent) var(--mix),var(--card));border-radius:var(--r);margin:0 0 1.5em;padding:18px 22px;font-size:1.02rem;line-height:1.65}.prose blockquote p:last-child{margin:0}
+.note{background:var(--chip);border-radius:var(--r);padding:14px 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}.tag{display:inline-flex;align-items:center;min-height:36px;font-size:.88rem;color:var(--muted);text-decoration:none;background:var(--chip);border-radius:999px;padding:2px 14px}.tag:hover{color:var(--accent)}
 main.full{padding:0}
-.site-foot{border-top:1px solid var(--line);padding:26px 0 30px;color:var(--muted);font-size:.9rem}
+.site-foot{background:var(--chip);padding:44px 0 34px;color:var(--muted);font-size:.94rem}
+[data-theme=dark] .site-foot{background:#18181c}
 .site-foot .wrap{min-width:0}
-.foot-nav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 10px}.foot-nav a{color:inherit;text-decoration:none;padding:7px 0}.foot-nav a:hover{color:var(--accent);text-decoration:underline}
-#top-ge-counter-container{margin-top:14px;max-width:100%;overflow:hidden;line-height:1}
+.foot-g{display:grid;gap:26px 40px;margin:0 0 26px}
+.foot-g .logo{display:inline-block;padding:0;margin:0 0 8px}.foot-g p{margin:0;max-width:30em;line-height:1.6}
+.foot-g h2{font-size:.94rem;font-weight:600;color:var(--fg);margin:0 0 6px;letter-spacing:0}
+.foot-g ul{list-style:none;margin:0;padding:0}.foot-g li a{display:inline-block;color:inherit;text-decoration:none;padding:6px 0;line-height:1.5}.foot-g li a:hover{color:var(--accent);text-decoration:underline}
+@media (min-width:480px){.foot-g{grid-template-columns:1fr 1fr}.foot-g>div:first-child{grid-column:1/-1}}
+@media (min-width:900px){.foot-g{grid-template-columns:1.7fr 1fr 1.3fr .8fr}.foot-g>div:first-child{grid-column:auto}}
+.foot-b{border-top:1px solid color-mix(in srgb,var(--muted) 22%,transparent);padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.88rem}
+#top-ge-counter-container{max-width:100%;overflow:hidden;line-height:1}
 #top-ge-counter-container img,#top-ge-counter-container iframe,#top-ge-counter-container a,#top-ge-counter-container div{max-width:100%;height:auto}
-@media (max-width:400px){.prose th,.prose td{padding:7px 6px}.prose table{font-size:.88rem}}
-@media (max-width:560px){main{padding-top:20px}}
-@media print{.site-head,.site-foot,.share,.related,.toc-rail{display:none!important}}
+@media (max-width:400px){.prose th,.prose td{padding:9px 8px}.prose table{font-size:.9rem}}
+@media (max-width:560px){main{padding-top:22px}.prose{font-size:1.06rem;line-height:1.75}.prose blockquote{padding:16px 18px}.page-i{width:52px;height:52px;border-radius:17px}}
+@media print{.site-head,.site-foot,.share,.related,.toc-rail,.read-bar{display:none!important}}
 </style>
 </head>
 <body class={`v-${variant}`}>
@@ -139,7 +205,7 @@ main.full{padding:0}
 <header class="site-head"><div class="wrap wide">
   <a class="logo" href="/" aria-label="genius.ge — მთავარი">genius<span>.</span>ge</a>
   <nav class="site-nav" id="site-nav" aria-label="მთავარი მენიუ">
-    {nav.map(n => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+    {nav.map(n => <a href={n.href} aria-current={current(n.href)} data-cat={n.icon}><span class="nav-i"><Icon name={n.icon} size={21} /></span>{n.label}</a>)}
   </nav>
   <a class="icon-btn" href="/search/" aria-label="ძიება" title="ძიება"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></a>
   <button class="icon-btn" id="theme" type="button" aria-label="ღია ან მუქი ფონი" title="ღია ან მუქი ფონი"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg></button>
@@ -147,16 +213,18 @@ main.full{padding:0}
 </div></header>
 {variant === 'default' ? <main id="main" tabindex="-1" style="outline:0"><div class:list={['wrap', { wide }]}><slot /></div></main> : <main id="main" class="full" tabindex="-1" style="outline:0"><slot /></main>}
 <footer class="site-foot"><div class="wrap wide">
-  <nav class="foot-nav" aria-label="ქვედა მენიუ">
-    {nav.map(n => <a href={n.href}>{n.label}</a>)}
-    <a href="/tags/">თეგები</a><a href="/search/">ძიება</a><a href="/rss.xml">RSS</a>
+  <nav class="foot-g" aria-label="ქვედა მენიუ">
+    <div><a class="logo" href="/" aria-label="genius.ge — მთავარი">genius<span>.</span>ge</a><p>{SITE.description}</p></div>
+    <div><h2>კატეგორიები</h2><ul>{nav.slice(0, -2).map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul></div>
+    <div><h2><a href="/tools/" style="color:inherit;text-decoration:none">ხელსაწყოები</a></h2><ul>{calc.map(([h, l]) => <li><a href={`/tools/${h}/`}>{l}</a></li>)}</ul></div>
+    <div><h2>საიტი</h2><ul><li><a href="/about/">ჩემ შესახებ</a></li><li><a href="/search/">ძიება</a></li><li><a href="/tags/">თეგები</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
   </nav>
-  © {new Date().getFullYear()} {SITE.title}
+  <div class="foot-b"><span>© {new Date().getFullYear()} {SITE.title}</span>
 <!-- TOP.GE ASYNC COUNTER CODE -->
 <div id="top-ge-counter-container" data-site-id="99122"></div>
 <script is:inline async src="https://counter.top.ge/counter.js"></script>
 <!-- / END OF TOP.GE COUNTER CODE -->
-</div></footer>
+</div></div></footer>
 <script is:inline>
 (function () {
   var root = document.documentElement, menu = document.getElementById('menu'), nav = document.getElementById('site-nav');
@@ -168,6 +236,11 @@ main.full{padding:0}
   menu.onclick = function () { toggle(menu.getAttribute('aria-expanded') !== 'true'); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest('.site-head')) toggle(false); });
+  // „/“ კლავიში ძიებას ხსნის
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    e.preventDefault(); var q = document.querySelector('input[type=search]'); if (q) q.focus(); else location.href = '/search/';
+  });
   var last = scrollY;
   addEventListener('scroll', function () {
     var y = scrollY; if (Math.abs(y - last) < 8) return;

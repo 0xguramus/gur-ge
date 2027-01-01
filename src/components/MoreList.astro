@@ -4,7 +4,7 @@ import PostCard from '../layouts/PostCard.astro';
 import { PAGE_SIZE } from '../lib/site';
 const { posts, showCat = true } = Astro.props;
 ---
-<div class="posts" id="more-list">{posts.map((p: any) => <PostCard post={p} showCat={showCat} />)}</div>
+<div class="posts cards" id="more-list">{posts.map((p: any, i: number) => <PostCard post={p} showCat={showCat} big={i < 5} />)}</div>
 {posts.length > PAGE_SIZE && <button type="button" class="chip more-btn" id="more-btn" data-step={PAGE_SIZE} hidden></button>}
 <script is:inline>
 (function () {

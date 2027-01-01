@@ -6,7 +6,7 @@ const { tag } = Astro.params; const { name } = Astro.props;
 const posts = (await getPosts()).filter(p => p.data.tags.some(t => tagSlug(t) === tag));
 ---
 <Base wide title={`#${name}`} description={`ჩანაწერები თეგით „${name}“.`}>
-  <p class="crumbs"><a href="/">მთავარი</a> › <a href="/tags/">თეგები</a> ›</p>
+  <p class="crumbs"><a href="/tags/">← ყველა თეგი</a></p>
   <h1>#{name}</h1>
   <p class="lead">{posts.length} ჩანაწერი</p>
   <MoreList posts={posts} />

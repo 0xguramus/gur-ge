@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro'; import MoreList from '../../components/MoreList.astro';
+import Icon from '../../components/Icon.astro';
 import { getPosts, CATEGORIES } from '../../lib/site';
 export function getStaticPaths() { return Object.keys(CATEGORIES).map(cat => ({ params: { cat } })); }
 const { cat } = Astro.params; const name = CATEGORIES[cat as keyof typeof CATEGORIES];
 const posts = (await getPosts()).filter(p => p.data.category === cat);
 ---
 <Base wide title={name}>
-  <p class="crumbs"><a href="/">მთავარი</a> ›</p>
-  <h1>{name}</h1>
-  {posts.length ? <><p class="lead">{posts.length} ჩანაწერი</p><MoreList posts={posts} showCat={false} /></> : <p class="meta">ამ კატეგორიაში ჯერ ჩანაწერი არ არის.</p>}
+  <header class="page-head" data-cat={cat}><span class="page-i"><Icon name={cat} size={30} /></span><div><h1>{name}</h1>{posts.length > 0 && <p class="meta">{posts.length} ჩანაწერი</p>}</div></header>
+  {posts.length ? <MoreList posts={posts} showCat={false} /> : <p class="meta">ამ კატეგორიაში ჯერ ჩანაწერი არ არის.</p>}
 </Base>

@@ -3,55 +3,98 @@ import Base from '../layouts/Base.astro'; import PostCard from '../layouts/PostC
 import Subscribe from '../components/Subscribe.astro';
 import Pager from '../components/Pager.astro';
 import Img from '../components/Img.astro';
-import { postUrl, getPosts, postImage, CATEGORIES, CATEGORY_ICONS, PAGE_SIZE, SITE, fmt, readingTime, rtLabel } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import { postUrl, getPosts, postImage, CATEGORIES, PAGE_SIZE, SITE, readingTime, rtLabel } from '../lib/site';
 const allPosts = await getPosts();
 const posts = allPosts.slice(0, PAGE_SIZE);
 const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
-const featured = allPosts.filter(p => p.data.featured).slice(0, 2);
-const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: CATEGORY_ICONS[k as keyof typeof CATEGORY_ICONS], n: allPosts.filter(p => p.data.category === k).length }));
+const [lead, second] = allPosts.filter(p => p.data.featured);
+const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, n: allPosts.filter(p => p.data.category === k).length }));
+const calc = [['loan', 'loan', 'სესხი'], ['compound-interest', 'business', 'დანაზოგი'], ['bmi-calories', 'bmi', 'BMI'], ['margin', 'margin', 'მარჟა']];
 ---
 <Base wide>
-  <h1 class="tagline">{SITE.description}</h1>
+  <section class="top">
+    <h1>{SITE.description.replace(/\.$/, '')}</h1>
+    <form class="top-s" action="/search/" role="search"><Icon name="search" size={22} /><input type="search" name="q" placeholder="მოძებნე ჩანაწერი" aria-label="საძიებო სიტყვა" autocomplete="off" enterkeyhint="search" /><kbd aria-hidden="true">/</kbd></form>
+  </section>
   <nav class="cats" aria-label="კატეგორიები">{cats.map(c => (
-    <a class="cat" href={"/category/" + c.k + "/"}>
-      <span class="cat-ico" aria-hidden="true">{c.icon}</span>
-      <span><span class="cat-name">{c.v}</span><span class="meta">{c.n ? c.n + " ჩანაწერი" : "მალე"}</span></span>
+    <a class="cat" href={"/category/" + c.k + "/"} data-cat={c.k}>
+      <Icon name={c.k} size={28} />
+      <span><span class="cat-name">{c.v}</span><span class="cat-n">{c.n ? c.n + " ჩანაწერი" : "მალე"}</span></span>
     </a>))}
   </nav>
-  {featured.length > 0 && (
-    <section>
-      <h2 class="sec">რჩეული</h2>
-      <div class="feat">{featured.map(p => { const img = postImage(p.data.image); return (
-        <article class="feat-card">
-          {img ? <Img class="feat-img" src={img} alt="" loading="eager" sizes="(max-width: 699px) 100vw, 530px" /> : <div class="feat-img feat-ph" aria-hidden="true">{CATEGORY_ICONS[p.data.category]}</div>}
-          <div class="feat-body"><p class="meta"><b>{CATEGORIES[p.data.category]}</b> · {fmt(p.data.date)} · {rtLabel(readingTime(p.body))}{p.id.startsWith('example') && <span class="example">ნიმუში</span>}</p>
-          <h3><a href={postUrl(p)}>{p.data.title}</a></h3><p class="feat-d">{p.data.description}</p></div>
-        </article>); })}
-      </div>
-    </section>
-  )}
+  <section aria-label="რჩეული" class:list={['feat', { solo: !lead }]}>
+    {lead && (() => { const img = postImage(lead.data.image); return (
+      <article class="f-lead" data-cat={lead.data.category}>
+        {img && <Img class="f-img" src={img} alt="" loading="eager" fetchpriority="high" sizes="(max-width: 999px) 100vw, 760px" />}
+        <div class="f-body"><p class="f-k"><span>რჩეული</span>{lead.id.startsWith('example') && <span class="example">ნიმუში</span>}</p>
+          <h2><a href={postUrl(lead)}>{lead.data.title}</a></h2>
+          <p class="f-d">{lead.data.description}</p>
+          <p class="f-m">{CATEGORIES[lead.data.category]} · {rtLabel(readingTime(lead.body))}</p></div>
+      </article>); })()}
+    <div class="f-side">
+      {second && (() => { const img = postImage(second.data.image); return (
+        <article class="f-sec" data-cat={second.data.category}>
+          <div class="f-sec-i" aria-hidden="true">{img ? <Img src={img} alt="" loading="eager" sizes="(max-width: 999px) 180px, 400px" /> : <Icon name={second.data.category} size={34} />}</div>
+          <div class="f-sec-b"><p class="meta"><span class="cat-l">{CATEGORIES[second.data.category]}</span>{second.id.startsWith('example') && <span class="example">ნიმუში</span>}</p>
+          <h2><a href={postUrl(second)}>{second.data.title}</a></h2></div>
+        </article>); })()}
+      <section class="f-tools" data-cat="tools">
+        <h2><a href="/tools/">ხელსაწყოები <Icon name="arrow" size={20} /></a></h2>
+        <div class="f-t">{calc.map(([h, i, l]) => <a href={`/tools/${h}/`}><Icon name={i} size={22} />{l}</a>)}</div>
+      </section>
+    </div>
+  </section>
   <h2 class="sec">ბოლო ჩანაწერები</h2>
-  <div class="posts">{posts.map(p => <PostCard post={p} as="h3" />)}</div>
+  <div class="posts cards home">{posts.map((p, i) => <PostCard post={p} as="h3" big={i < 4} />)}</div>
   <Pager page={1} totalPages={totalPages} />
   <Subscribe />
 </Base>
 <style>
-.tagline{font-family:var(--font-body);font-synthesis:weight;font-size:clamp(1.12rem,1rem + .7vw,1.5rem);line-height:1.5;max-width:34em;letter-spacing:0;margin:0 0 20px}
+.top{display:grid;gap:18px;margin:4px 0 22px}
+.top h1{margin:0;font-size:clamp(1.5rem,1.1rem + 2.1vw,2.6rem);max-width:21em}
+.top-s{position:relative;display:block}
+.top-s :global(.ico){position:absolute;left:18px;top:50%;margin-top:-11px;color:var(--muted);pointer-events:none}
+.top-s input{width:100%;min-height:56px;font-size:17px;padding:8px 52px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
+.top-s input::placeholder{color:var(--muted);opacity:1}
+.top-s input:focus{outline:3px solid var(--accent);outline-offset:-1px}
+.top-s kbd{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);font:500 .85rem/1 var(--font-body);color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cat{min-width:0;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-decoration:none;color:var(--fg);line-height:1.35}
-.cat:hover{border-color:var(--accent)}
-.cat-ico{font-size:1.35rem;line-height:1}.cat-name{display:block;font-size:.95rem}.cat .meta{display:block;font-size:.8rem}
-.feat{display:grid;gap:16px}
-.feat-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
-.feat-card:hover{border-color:var(--accent)}
-.feat-card :global(.feat-img){display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--chip)}
-.feat-ph{display:grid!important;place-items:center;font-size:3rem}
-.feat-body{padding:15px 18px 18px}.feat-body .meta{margin:0}
-.feat-body h3{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;margin:5px 0 6px;font-size:1.18rem;line-height:1.45}
-.feat-body a{color:inherit;text-decoration:none}.feat-body a::after{content:'';position:absolute;inset:0;border-radius:16px}.feat-body a:focus-visible{outline:0}.feat-body a:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
-.feat-d{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6}
-@media (max-width:699px){.cat{gap:8px;padding:10px 9px}.cat-ico{font-size:1.15rem}.cat-name{font-size:.9rem}.feat-d{display:none}}
-@media (max-width:379px){.cat-ico{display:none}.cat{padding:10px 12px}}
-@media (min-width:700px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:980px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--tint);color:var(--c);border-radius:var(--r);padding:15px 16px;text-decoration:none;line-height:1.35;transition:background .2s}
+.cat:hover{background:color-mix(in srgb,var(--c) 19%,var(--card))}
+.cat-name{display:block;font-weight:600;font-size:1rem;color:var(--fg);overflow-wrap:break-word}.cat-n{display:block;font-size:.85rem;margin-top:1px}
+.feat{display:grid;gap:14px;margin:26px 0 0}
+.f-lead{position:relative;display:grid;align-items:end;min-height:400px;border-radius:var(--r-l);overflow:hidden;background:#1d1b26;color:#fff;isolation:isolate}
+.f-lead::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,10,18,0) 12%,rgba(12,10,18,.58) 48%,rgba(12,10,18,.93) 88%)}
+.f-lead :global(picture){position:absolute;inset:0 0 34%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.f-lead :global(.f-img){display:block;width:100%;height:100%;object-fit:cover}
+.f-body{position:relative;z-index:2;padding:22px}
+.f-k{display:flex;gap:8px;margin:0 0 10px}.f-k span:first-child{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:3px 13px;font-size:.84rem;font-weight:600}.f-k .example{align-self:center}
+.f-body h2{font-size:clamp(1.36rem,1.1rem + 1.3vw,2.05rem);line-height:1.28;margin:0}
+.f-d{margin:10px 0 0;color:rgba(255,255,255,.84);line-height:1.55;max-width:44em;display:none}.f-m{margin:10px 0 0;font-size:.9rem;color:rgba(255,255,255,.8)}
+.feat h2 a{color:inherit;text-decoration:none}.feat article h2 a::after{content:'';position:absolute;inset:0;z-index:3;border-radius:inherit}
+.feat article:focus-within:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.feat article a:focus-visible{outline:0}
+.f-side{display:grid;gap:14px;min-width:0}
+.f-sec{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;min-width:0}
+.f-sec-i{align-self:stretch;min-height:104px;position:relative;background:var(--tint);color:var(--c);display:grid;place-items:center;overflow:hidden}
+.f-sec-i :global(picture){position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.f-sec-i :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
+.f-sec-b{padding:14px 18px}.f-sec-b .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 5px;font-size:.84rem}
+.f-sec h2{font-size:1.14rem;line-height:1.38;margin:0}
+.f-tools{background:var(--tint);border-radius:var(--r-l);padding:18px}
+.f-tools h2{font-size:1.14rem;margin:0 0 12px;color:var(--fg)}.f-tools h2 a{display:inline-flex;align-items:center;gap:8px}
+.f-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.f-t a{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);color:var(--c);border-radius:14px;padding:13px 4px 10px;font-size:.84rem;font-weight:500;line-height:1.3;text-decoration:none;text-align:center;transition:box-shadow .2s}
+.f-t a:hover{box-shadow:var(--shadow)}
+@media (hover:hover){.f-lead:hover :global(picture),.f-sec:hover :global(picture){transform:scale(1.03)}}
+@media (max-width:379px){.cat-name{font-size:.93rem}.cat{padding:13px 12px}.f-t a{font-size:.78rem}}
+@media (min-width:700px){.f-d{display:block}.f-side{grid-template-columns:1fr 1fr}.feat .f-body{padding:30px}}
+@media (min-width:1000px){
+  .top{grid-template-columns:minmax(0,1fr) 360px;align-items:end;gap:40px;margin:14px 0 30px}.top-s kbd{display:block}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.cat{flex-direction:row;justify-content:flex-start;align-items:center;gap:15px;padding:18px 20px}
+  .feat{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:18px;margin-top:18px}.feat.solo{grid-template-columns:1fr}
+  .f-lead{min-height:480px}.f-lead :global(picture){inset:0 0 22%}
+  .f-side{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:18px}.solo .f-side{grid-template-rows:auto}
+  .f-sec{grid-template-columns:1fr;grid-template-rows:minmax(130px,1fr) auto}.f-sec-b{padding:18px 20px 20px}.f-sec h2{font-size:1.24rem}
+  .f-tools{padding:20px}
+}
 </style>

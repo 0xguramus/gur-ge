@@ -9,7 +9,6 @@ export const CATEGORIES = {
   notes: 'ჩანაწერები',
 } as const;
 export type Cat = keyof typeof CATEGORIES;
-export const CATEGORY_ICONS: Record<Cat, string> = { psychology: '🧠', health: '🌿', business: '📈', notes: '📝' };
 export const PAGE_SIZE = 20;
 /** სურათის მისამართი, თუ ფაილი ნამდვილად არსებობს public/-ში; სხვა შემთხვევაში undefined (გატეხილი სურათი რომ არ გამოჩნდეს) */
 export const postImage = (src?: string) => {
@@ -27,6 +26,16 @@ export const postUrl = (p: { id: string; data: { legacyPath?: string } }) => {
 };
 export async function getPosts() {
   return (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+}
+
+/** რამდენიმე ჩანაწერს ერთი და იგივე ფოტო აქვს. სიაში თითოეულს ფოტოს სხვა ნაწილი ვაჩვენოთ: 0 = უცვლელი, 1–5 = .cr1–.cr5 */
+let crops: Map<string, number> | undefined;
+export async function cropOf(id: string) {
+  if (!crops) {
+    crops = new Map(); const seen = new Map<string, number>();
+    for (const p of await getPosts()) { const i = p.data.image; if (!i) continue; const n = seen.get(i) ?? 0; crops.set(p.id, n % 6); seen.set(i, n + 1); }
+  }
+  return crops.get(id) ?? 0;
 }
 
 export const tagSlug = (t: string) => t.trim().toLowerCase().replace(/\s+/g, '-');

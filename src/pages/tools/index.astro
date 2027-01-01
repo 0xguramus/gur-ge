@@ -1,28 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 const tools = [
-  { href: '/tools/compound-interest/', icon: '📈', title: 'რთული პროცენტის კალკულატორი', desc: 'გამოთვალე დანაზოგის ზრდა რთული პროცენტით, ინფლაციის გათვალისწინებით, ან რამდენი უნდა გადადო თვეში მიზნის მისაღწევად.' },
-  { href: '/tools/loan/', icon: '🏠', title: 'სესხისა და იპოთეკის კალკულატორი', desc: 'ყოველთვიური შენატანი, ჯამური პროცენტი და დაფარვის გრაფიკი — ანუიტეტური ან დიფერენცირებული სქემით.' },
-  { href: '/tools/bmi-calories/', icon: '⚖️', title: 'BMI და კალორიების კალკულატორი', desc: 'სხეულის მასის ინდექსი და დღიური კალორიების საჭიროება აქტივობისა და მიზნის მიხედვით.' },
-  { href: '/tools/margin/', icon: '🏷️', title: 'მარჟის, ნაცენისა და ფასის კალკულატორი', desc: 'გამოთვალე მარჟა, ნაცენი, მოგება და გასაყიდი ფასი დღგ-ის ჩათვლით.' },
+  { href: '/tools/compound-interest/', icon: 'business', title: 'რთული პროცენტის კალკულატორი', desc: 'გამოთვალე დანაზოგის ზრდა რთული პროცენტით, ინფლაციის გათვალისწინებით, ან რამდენი უნდა გადადო თვეში მიზნის მისაღწევად.' },
+  { href: '/tools/loan/', icon: 'loan', title: 'სესხისა და იპოთეკის კალკულატორი', desc: 'ყოველთვიური შენატანი, ჯამური პროცენტი და დაფარვის გრაფიკი — ანუიტეტური ან დიფერენცირებული სქემით.' },
+  { href: '/tools/bmi-calories/', icon: 'bmi', title: 'BMI და კალორიების კალკულატორი', desc: 'სხეულის მასის ინდექსი და დღიური კალორიების საჭიროება აქტივობისა და მიზნის მიხედვით.' },
+  { href: '/tools/margin/', icon: 'margin', title: 'მარჟის, ნაცენისა და ფასის კალკულატორი', desc: 'გამოთვალე მარჟა, ნაცენი, მოგება და გასაყიდი ფასი დღგ-ის ჩათვლით.' },
 ];
 ---
-<Base title="ხელსაწყოები" description="უფასო ონლაინ კალკულატორები ქართულად: რთული პროცენტი, სესხი და იპოთეკა, BMI და კალორიები, მარჟა და ფასი.">
+<Base wide title="ხელსაწყოები" description="უფასო ონლაინ კალკულატორები ქართულად: რთული პროცენტი, სესხი და იპოთეკა, BMI და კალორიები, მარჟა და ფასი.">
   <h1>ხელსაწყოები</h1>
   <p class="lead">მცირე, სასარგებლო კალკულატორები. ყველა გამოთვლა შენს მოწყობილობაზე სრულდება.</p>
-  <div class="tools">{tools.map(t => (
+  <div class="tools" data-cat="tools">{tools.map(t => (
     <a class="tool" href={t.href}>
-      <span class="tool-i" aria-hidden="true">{t.icon}</span>
+      <span class="tool-i"><Icon name={t.icon} size={28} /></span>
       <span><h2>{t.title}</h2><span class="tool-d">{t.desc}</span></span>
     </a>
   ))}</div>
 </Base>
 <style>
-.tools{display:grid;gap:12px}
-.tool{display:flex;gap:15px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;text-decoration:none;color:var(--fg)}
-.tool:hover{border-color:var(--accent)}
-.tool-i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--chip);font-size:1.4rem}
-.tool h2{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;font-size:1.08rem;line-height:1.45;margin:0 0 3px}
-.tool-d{display:block;color:var(--muted);font-size:.93rem;line-height:1.6}
-@media (min-width:700px){.tools{grid-template-columns:1fr 1fr}}
+.tools{display:grid;gap:14px}
+.tool{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;color:var(--fg);transition:box-shadow .2s,transform .2s,border-color .2s}
+@media (hover:hover){.tool:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-2px)}}
+.tool-i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--tint);color:var(--c)}
+.tool h2{font-size:1.14rem;line-height:1.4;margin:2px 0 5px}
+.tool-d{display:block;color:var(--muted);font-size:.96rem;line-height:1.58}
+@media (min-width:760px){.tools{grid-template-columns:1fr 1fr;gap:18px}.tool{padding:26px}}
 </style>

@@ -25,22 +25,27 @@ const popular = (await getTags()).slice(0, 10);
     const END=['ებისთვის','ისთვის','ებიდან','ების','ებში','ებზე','ებით','ებმა','ებს','იდან','ები','ის','ით','ში','ზე','მა','ად','ს','ი','ა','ე','ო','უ'];
     const stem=w=>{if(!/[ა-ჰ]/.test(w))return w;for(const e of END)if(w.endsWith(e)&&w.length-e.length>=3)return w.slice(0,-e.length);return w};
     const forms=w=>{const f=[stem(w)];if(/^[a-z']+$/.test(w)){const k=ka(w);f.push(stem(k));if(/[tpk]/.test(w))f.push(stem(k.replace(/თ/g,'ტ')),stem(k.replace(/პ/g,'ფ').replace(/კ/g,'ქ')))}return [...new Set(f)]};
-    const has=(s,f)=>f.some(x=>s.includes(x));
-    function hl(text,words){const all=words.flat().map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).filter(x=>x.length>1);if(!all.length)return esc(text);
-      return text.split(new RegExp('('+all.join('|')+')','gi')).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')}
-    function snippet(b,words){const B=norm(b);let i=-1;for(const x of words.flat()){i=B.indexOf(x);if(i>=0)break}if(i<0)return '';
+    // ჯერ სიტყვის დასაწყისში ვეძებთ (რომ „ძილი“ „მანძილს“ არ დაემთხვეს); თუ ვერაფერი ვიპოვეთ, სიტყვის შიგნითაც
+    let inner=false;const L=/[ა-ჰa-z0-9]/i;
+    const at=(s,x,from=0)=>{for(let i=s.indexOf(x,from);i>=0;i=s.indexOf(x,i+1))if(inner||i===0||!L.test(s[i-1]))return i;return -1};
+    const has=(s,f)=>f.some(x=>at(s,x)>=0);
+    function hl(text,words){const N=norm(text),all=words.flat().filter(x=>x.length>1);let out='',p=0;
+      for(;;){let bi=-1,bl=0;for(const x of all){const i=at(N,x,p);if(i>=0&&(bi<0||i<bi||(i===bi&&x.length>bl))){bi=i;bl=x.length}}
+        if(bi<0)return out+esc(text.slice(p));out+=esc(text.slice(p,bi))+'<mark>'+esc(text.slice(bi,bi+bl))+'</mark>';p=bi+bl}}
+    function snippet(b,words){const B=norm(b);let i=-1;for(const x of words.flat()){i=at(B,x);if(i>=0)break}if(i<0)return '';
       let s=Math.max(0,i-60);if(s)s=b.indexOf(' ',s)+1;let e=b.indexOf(' ',i+110);if(e<0)e=b.length;return (s?'…':'')+hl(b.slice(s,e),words)+(e<b.length?'…':'')}
     function go(){const v=q.value.trim();history.replaceState(null,'',v?'?q='+encodeURIComponent(v):location.pathname);
       if(failed)return;
       if(!v){res.innerHTML='';info.textContent='';pop.hidden=false;return}
       if(!idx){info.textContent='იტვირთება…';return}
       const words=norm(v).split(/\s+/).filter(Boolean).map(forms);
-      const hits=idx.map(p=>{const T=norm(p.t),D=norm(p.d),G=norm(p.g.join(' ')),B=norm(p.b);let s=0;
+      const find=()=>idx.map(p=>{const T=norm(p.t),D=norm(p.d),G=norm(p.g.join(' ')),B=norm(p.b);let s=0;
         for(const w of words){const a=(has(T,w)?5:0)+(has(G,w)?4:0)+(has(D,w)?3:0)+(has(B,w)?1:0);if(!a)return null;s+=a}return {p,s}})
         .filter(Boolean).sort((a,b)=>b.s-a.s);
+      inner=false;let hits=find();if(!hits.length){inner=true;hits=find()}
       pop.hidden=hits.length>0;
       info.textContent=hits.length?'ნაპოვნია '+hits.length+' ჩანაწერი':'„'+v+'“ ვერ მოიძებნა. სცადე უფრო მოკლე ან სხვა სიტყვა.';
-      res.innerHTML=hits.map(({p})=>{const sn=words.some(w=>has(norm(p.t)+norm(p.d),w))?hl(p.d,words):snippet(p.b,words)||esc(p.d);
+      res.innerHTML=hits.map(({p})=>{const sn=words.some(w=>has(norm(p.t)+' '+norm(p.d),w))?hl(p.d,words):snippet(p.b,words)||esc(p.d);
         return `<article class="post no-img"><div><p class="meta"><b>${esc(p.c)}</b> · ${esc(p.dt)}</p><h2 class="post-t"><a href="${esc(p.u)}">${hl(p.t,words)}</a></h2><p class="post-d" style="display:block">${sn}</p></div></article>`}).join('');}
     q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',go);go();
     fetch('/search.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{idx=d;go()}).catch(()=>{failed=true;info.textContent='ძიება ახლა ვერ ჩაიტვირთა. გვერდი განაახლე და ხელახლა სცადე.'});

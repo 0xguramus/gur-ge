@@ -48,7 +48,7 @@ const img = postImage(d.image);
 <Subscribe />
 {related.length > 0 && <section class="related"><h2 class="sec">წაიკითხე შემდეგ</h2><div class="posts">{related.map(p => <PostCard post={p} as="h3" />)}</div></section>}
 <Comments />
-<p style="margin:26px 0 0"><a class="chip" href={"/category/" + d.category + "/"}>ყველა ჩანაწერი: {CATEGORIES[d.category]}</a></p>
+<p style="margin:26px 0 0"><a class="chip" href={"/category/" + d.category + "/"}>კატეგორია: {CATEGORIES[d.category]}</a></p>
 {showToc && (
   <script is:inline>
   (function () {
@@ -93,7 +93,7 @@ const img = postImage(d.image);
 .art-t{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;line-height:1.4;margin:0 0 8px}
 /* სარჩევი: ტელეფონზე დაკეცილია, ფართო ეკრანზე ტექსტის გვერდით მოგყვება */
 article{position:relative}
-.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 24px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:20px 0 24px}
 .toc summary{cursor:pointer;padding:11px 0;line-height:1.5}
 .toc ol{margin:0 0 12px;padding-left:22px;line-height:1.5}.toc li{padding:0}.toc li::marker{color:var(--muted);font-size:.9em}.toc li.d3{margin-left:14px;list-style:circle}
 .toc a{display:block;padding:6px 0;color:var(--fg);text-decoration:none}.toc a:hover,.toc a.on{color:var(--accent)}

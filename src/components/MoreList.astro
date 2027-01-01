@@ -1,0 +1,24 @@
+---
+// გრძელი სია: პირველი 20 ჩანაწერი ჩანს, დანარჩენი ღილაკით იხსნება (JavaScript-ის გარეშე ყველა ჩანს)
+import PostCard from '../layouts/PostCard.astro';
+import { PAGE_SIZE } from '../lib/site';
+const { posts, showCat = true } = Astro.props;
+---
+<div class="posts" id="more-list">{posts.map((p: any) => <PostCard post={p} showCat={showCat} />)}</div>
+{posts.length > PAGE_SIZE && <button type="button" class="chip more-btn" id="more-btn" data-step={PAGE_SIZE} hidden></button>}
+<script is:inline>
+(function () {
+  var b = document.getElementById('more-btn'); if (!b) return;
+  var step = +b.dataset.step, all = [].slice.call(document.querySelectorAll('#more-list .post')), key = 'more:' + location.pathname, shown = step;
+  try { shown = Math.max(step, +sessionStorage.getItem(key) || 0); } catch (e) {}
+  function draw() {
+    all.forEach(function (el, i) { el.style.display = i < shown ? '' : 'none'; });
+    var left = all.length - shown; b.hidden = left <= 0; b.textContent = 'კიდევ ' + Math.min(step, left) + ' ჩანაწერი';
+  }
+  b.onclick = function () {
+    var first = all[shown]; shown += step; draw(); try { sessionStorage.setItem(key, shown); } catch (e) {}
+    first.querySelector('a').focus({ preventScroll: true });
+  };
+  draw();
+})();
+</script>

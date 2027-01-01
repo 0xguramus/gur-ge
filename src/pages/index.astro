@@ -1,72 +1,56 @@
 ---
 import Base from '../layouts/Base.astro'; import PostCard from '../layouts/PostCard.astro';
 import Subscribe from '../components/Subscribe.astro';
+import Pager from '../components/Pager.astro';
 import Img from '../components/Img.astro';
-import { postUrl, getPosts, CATEGORIES, SITE, fmt, readingTime, rtLabel } from '../lib/site';
+import { postUrl, getPosts, postImage, CATEGORIES, CATEGORY_ICONS, PAGE_SIZE, SITE, fmt, readingTime, rtLabel } from '../lib/site';
 const allPosts = await getPosts();
-const PAGE_SIZE = 20;
 const posts = allPosts.slice(0, PAGE_SIZE);
 const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
-const featured = allPosts.filter(p => p.data.featured).slice(0, 3);
-const ICONS = { psychology: '🧠', health: '🌿', business: '📈', notes: '📝' };
-const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: ICONS[k as keyof typeof ICONS], list: allPosts.filter(p => p.data.category === k) }));
+const featured = allPosts.filter(p => p.data.featured).slice(0, 2);
+const cats = Object.entries(CATEGORIES).map(([k, v]) => ({ k, v, icon: CATEGORY_ICONS[k as keyof typeof CATEGORY_ICONS], n: allPosts.filter(p => p.data.category === k).length }));
 ---
-<Base>
-  <p class="meta" style="font-size:1rem;margin:0 0 24px">{SITE.description}</p>
+<Base wide>
+  <h1 class="tagline">{SITE.description}</h1>
+  <nav class="cats" aria-label="კატეგორიები">{cats.map(c => (
+    <a class="cat" href={"/category/" + c.k + "/"}>
+      <span class="cat-ico" aria-hidden="true">{c.icon}</span>
+      <span><span class="cat-name">{c.v}</span><span class="meta">{c.n ? c.n + " ჩანაწერი" : "მალე"}</span></span>
+    </a>))}
+  </nav>
   {featured.length > 0 && (
     <section>
       <h2 class="sec">რჩეული</h2>
-      <div class="feat">{featured.map(p => (
-        <a class="feat-card" href={postUrl(p)}>
-          {p.data.image ? <Img class="feat-img" src={p.data.image} alt={p.data.imageAlt || p.data.title} loading="eager" /> : <div class="feat-img feat-ph" aria-hidden="true">{ICONS[p.data.category]}</div>}
-          <div class="feat-body"><div class="meta"><b>{CATEGORIES[p.data.category]}</b> · {fmt(p.data.date)} · {rtLabel(readingTime(p.body))}</div>
-          <h3>{p.data.title}</h3><p>{p.data.description}</p></div>
-        </a>))}
+      <div class="feat">{featured.map(p => { const img = postImage(p.data.image); return (
+        <article class="feat-card">
+          {img ? <Img class="feat-img" src={img} alt="" loading="eager" sizes="(max-width: 699px) 100vw, 530px" /> : <div class="feat-img feat-ph" aria-hidden="true">{CATEGORY_ICONS[p.data.category]}</div>}
+          <div class="feat-body"><p class="meta"><b>{CATEGORIES[p.data.category]}</b> · {fmt(p.data.date)} · {rtLabel(readingTime(p.body))}{p.id.startsWith('example') && <span class="example">ნიმუში</span>}</p>
+          <h3><a href={postUrl(p)}>{p.data.title}</a></h3><p class="feat-d">{p.data.description}</p></div>
+        </article>); })}
       </div>
     </section>
   )}
-  <h2 class="sec">კატეგორიები</h2>
-  <div class="cats">{cats.map(c => (
-    <a class="cat" href={"/category/" + c.k + "/"}>
-      <span class="cat-ico" aria-hidden="true">{c.icon}</span>
-      <span class="cat-name">{c.v}</span>
-      <span class="meta">{c.list.length ? c.list.length + " ჩანაწერი" : "მალე"}</span>
-      {c.list[0] && <span class="cat-last">{c.list[0].data.title}</span>}
-    </a>))}
-  </div>
-  <h1 class="sec" style="font-size:1.5rem">ბოლო ჩანაწერები</h1>
-  <div class="chips" id="filter">
-    <button class="chip active" data-f="all">ყველა</button>
-    {Object.entries(CATEGORIES).map(([k, v]) => <button class="chip" data-f={k}>{v}</button>)}
-  </div>
-  <div id="list">{posts.map(p => <PostCard post={p} />)}</div>
-  <p id="empty" class="meta" hidden>ამ გვერდზე ამ კატეგორიის ჩანაწერი არ არის. ნახე კატეგორიის გვერდი ზემოთ.</p>
-  {totalPages > 1 && (
-    <nav class="pager" aria-label="გვერდების ნავიგაცია">
-      <span class="meta">გვერდი 1 / {totalPages} (სულ {allPosts.length} ჩანაწერი)</span>
-      <a class="chip active" href="/page/2/">შემდეგი გვერდი →</a>
-    </nav>
-  )}
+  <h2 class="sec">ბოლო ჩანაწერები</h2>
+  <div class="posts">{posts.map(p => <PostCard post={p} as="h3" />)}</div>
+  <Pager page={1} totalPages={totalPages} />
   <Subscribe />
-  <script is:inline>
-    const btns=document.querySelectorAll('#filter .chip');
-    btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('active',x===b));let n=0;
-      document.querySelectorAll('#list .card').forEach(c=>{const s=b.dataset.f==='all'||c.dataset.cat===b.dataset.f;c.hidden=!s;n+=s});
-      document.getElementById('empty').hidden=n>0;});
-  <\/script>
 </Base>
 <style>
-.sec{margin:28px 0 14px;font-size:1.25rem}
+.tagline{font-family:var(--font-body);font-synthesis:weight;font-size:clamp(1.12rem,1rem + .7vw,1.5rem);line-height:1.5;max-width:34em;letter-spacing:0;margin:0 0 20px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{min-width:0;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-decoration:none;color:var(--fg);line-height:1.35}
+.cat:hover{border-color:var(--accent)}
+.cat-ico{font-size:1.35rem;line-height:1}.cat-name{display:block;font-size:.95rem}.cat .meta{display:block;font-size:.8rem}
 .feat{display:grid;gap:16px}
-.feat-card{display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--fg);transition:transform .15s}
-.feat-card:hover{transform:translateY(-2px)}
+.feat-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.feat-card:hover{border-color:var(--accent)}
 .feat-card :global(.feat-img){display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--chip)}
-.feat-ph{display:flex!important;align-items:center;justify-content:center;font-size:3rem}
-.feat-body{padding:16px 20px 18px}.feat-body h3{margin:6px 0;font-size:1.35rem}.feat-body p{margin:0;color:var(--muted)}
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cat{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
-.cat:hover{transform:translateY(-2px);border-color:var(--accent)}
-.cat-ico{font-size:1.4rem}.cat-name{font-weight:600;margin-top:4px}.cat-last{font-size:.82rem;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0}
-@media (max-width:560px){.cats{grid-template-columns:1fr}}
+.feat-ph{display:grid!important;place-items:center;font-size:3rem}
+.feat-body{padding:15px 18px 18px}.feat-body .meta{margin:0}
+.feat-body h3{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;margin:5px 0 6px;font-size:1.18rem;line-height:1.45}
+.feat-body a{color:inherit;text-decoration:none}.feat-body a::after{content:'';position:absolute;inset:0;border-radius:16px}.feat-body a:focus-visible{outline:0}.feat-body a:focus-visible::after{outline:3px solid var(--accent);outline-offset:-3px}
+.feat-d{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6}
+@media (max-width:379px){.cat-ico{display:none}}
+@media (min-width:700px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>

@@ -53,9 +53,8 @@ const [t1, ...rest] = d.title.split(':'); const t2 = rest.join(':').trim();
 
 <style is:global>
 .v-apple{--ap-font:var(--font-body);--ap-head:var(--font-head)}
-.v-apple header:not(.ap-hero){border-bottom:0;position:relative;z-index:30;background:var(--bg)}
-.v-apple header:not(.ap-hero) .wrap{padding-top:10px;padding-bottom:10px}
-.v-apple footer{border-top:0}
+.v-apple .site-head{border-bottom:0;position:relative;transform:none}
+.v-apple .site-foot{border-top:0}
 .ap{overflow-x:clip;max-width:100%;font-family:var(--ap-font);--ink:#1d1d1f;--paper:#fff;--soft:#f5f5f7;--sub:#6e6e73;--blue:#0071e3;--night:#000;--nightsoft:#161617;--nightsub:#a1a1a6;--sky:#2997ff}
 [data-theme=dark] .ap{--paper:#0b0b0c;--soft:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--blue:#2997ff}
 .ap h1,.ap h2,.ap h3,.ap-sub,.bn-v,.ap-nav-title{font-family:var(--ap-head);letter-spacing:0}

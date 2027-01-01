@@ -1,20 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Img from '../../components/Img.astro';
 const tools = [
-  { href: '/tools/compound-interest/', title: 'რთული პროცენტის კალკულატორი', desc: 'გამოთვალე დანაზოგის ზრდა რთული პროცენტით, ინფლაციის გათვალისწინებით, ან რამდენი უნდა გადადო თვეში მიზნის მისაღწევად.', image: '/images/og-compound-interest.png' },
-  { href: '/tools/loan/', title: 'სესხისა და იპოთეკის კალკულატორი', desc: 'ყოველთვიური შენატანი, ჯამური პროცენტი და დაფარვის გრაფიკი — ანუიტეტური ან დიფერენცირებული სქემით.', image: '/images/og-loan.png' },
-  { href: '/tools/bmi-calories/', title: 'BMI და კალორიების კალკულატორი', desc: 'სხეულის მასის ინდექსი და დღიური კალორიების საჭიროება აქტივობისა და მიზნის მიხედვით.', image: '/images/og-bmi.png' },
-  { href: '/tools/margin/', title: 'მარჟის, ნაცენისა და ფასის კალკულატორი', desc: 'გამოთვალე მარჟა, ნაცენი, მოგება და გასაყიდი ფასი დღგ-ის ჩათვლით.', image: '/images/og-margin.png' },
+  { href: '/tools/compound-interest/', icon: '📈', title: 'რთული პროცენტის კალკულატორი', desc: 'გამოთვალე დანაზოგის ზრდა რთული პროცენტით, ინფლაციის გათვალისწინებით, ან რამდენი უნდა გადადო თვეში მიზნის მისაღწევად.' },
+  { href: '/tools/loan/', icon: '🏠', title: 'სესხისა და იპოთეკის კალკულატორი', desc: 'ყოველთვიური შენატანი, ჯამური პროცენტი და დაფარვის გრაფიკი — ანუიტეტური ან დიფერენცირებული სქემით.' },
+  { href: '/tools/bmi-calories/', icon: '⚖️', title: 'BMI და კალორიების კალკულატორი', desc: 'სხეულის მასის ინდექსი და დღიური კალორიების საჭიროება აქტივობისა და მიზნის მიხედვით.' },
+  { href: '/tools/margin/', icon: '🏷️', title: 'მარჟის, ნაცენისა და ფასის კალკულატორი', desc: 'გამოთვალე მარჟა, ნაცენი, მოგება და გასაყიდი ფასი დღგ-ის ჩათვლით.' },
 ];
 ---
 <Base title="ხელსაწყოები" description="უფასო ონლაინ კალკულატორები ქართულად: რთული პროცენტი, სესხი და იპოთეკა, BMI და კალორიები, მარჟა და ფასი.">
-  <h1 style="margin-top:0">ხელსაწყოები</h1>
-  <p class="meta" style="margin-top:-8px">მცირე, სასარგებლო კალკულატორები. ყველა გამოთვლა შენს მოწყობილობაზე სრულდება.</p>
-  {tools.map(t => (
-    <a class="card" href={t.href}>
-      <Img class="thumb" src={t.image} alt="" />
-      <h2>{t.title}</h2><p>{t.desc}</p>
+  <h1>ხელსაწყოები</h1>
+  <p class="lead">მცირე, სასარგებლო კალკულატორები. ყველა გამოთვლა შენს მოწყობილობაზე სრულდება.</p>
+  <div class="tools">{tools.map(t => (
+    <a class="tool" href={t.href}>
+      <span class="tool-i" aria-hidden="true">{t.icon}</span>
+      <span><h2>{t.title}</h2><span class="tool-d">{t.desc}</span></span>
     </a>
-  ))}
+  ))}</div>
 </Base>
+<style>
+.tools{display:grid;gap:12px}
+.tool{display:flex;gap:15px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;text-decoration:none;color:var(--fg)}
+.tool:hover{border-color:var(--accent)}
+.tool-i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--chip);font-size:1.4rem}
+.tool h2{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;font-size:1.08rem;line-height:1.45;margin:0 0 3px}
+.tool-d{display:block;color:var(--muted);font-size:.93rem;line-height:1.6}
+@media (min-width:700px){.tools{grid-template-columns:1fr 1fr}}
+</style>

@@ -6,7 +6,7 @@ import Share from './Share.astro';
 import Subscribe from './Subscribe.astro';
 import Comments from './Comments.astro';
 import { render } from 'astro:content';
-import { getPosts, CATEGORIES, fmt, readingTime, rtLabel, tagSlug, postUrl } from '../lib/site';
+import { getPosts, CATEGORIES, fmt, readingTime, rtLabel, tagSlug, postUrl, postImage } from '../lib/site';
 const { post } = Astro.props;
 const { Content, headings } = await render(post); const d = post.data;
 const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
@@ -17,13 +17,15 @@ const related = (await getPosts()).filter(p => p.id !== post.id)
   .filter(x => x.s > 0).sort((a, b) => b.s - a.s || +b.p.data.date - +a.p.data.date).slice(0, 3).map(x => x.p);
 const url = new URL(postUrl(post), Astro.site).href;
 const isWeather = postUrl(post) === '/tbilisi-amindi/';
+const img = postImage(d.image);
 ---
 <article>
-  <div class="meta"><a href={"/category/" + d.category + "/"}><b>{CATEGORIES[d.category]}</b></a> · {fmt(d.date)} · {rtLabel(readingTime(post.body))}</div>
-  <h1 style="margin-top:8px;margin-bottom:6px">{d.title}</h1>
-  {d.tags.length > 0 && <div class="tags">{d.tags.map(t => <a class="tag" href={"/tags/" + tagSlug(t) + "/"}>#{t}</a>)}</div>}
-  {d.image && <figure class="hero"><Img src={d.image} alt={d.imageAlt || d.title} loading="eager" fetchpriority="high" />{d.imageAlt && <figcaption>{d.imageAlt}</figcaption>}</figure>}
-  {showToc && <details class="toc" open style="margin-top:20px"><summary>სარჩევი</summary><ol>{toc.map(h => <li class={"d" + h.depth}><a href={"#" + h.slug}>{h.text}</a></li>)}</ol></details>}
+  <p class="crumbs"><a href="/">მთავარი</a> › <a href={"/category/" + d.category + "/"}>{CATEGORIES[d.category]}</a></p>
+  <h1 class="art-t">{d.title}</h1>
+  <p class="meta" style="margin:0">{d.updated ? <>განახლდა <time datetime={d.updated.toISOString().slice(0, 10)}>{fmt(d.updated)}</time></> : <time datetime={d.date.toISOString().slice(0, 10)}>{fmt(d.date)}</time>} · {rtLabel(readingTime(post.body))}</p>
+  {img && <figure class="hero"><Img src={img} alt={d.imageAlt || d.title} loading="eager" fetchpriority="high" /></figure>}
+  {showToc && <div class="toc-rail"><details class="toc"><summary>სარჩევი <span class="meta">· {toc.length} თემა</span></summary><ol>{toc.map(h => <li class={"d" + h.depth}><a href={"#" + h.slug}>{h.text}</a></li>)}</ol></details></div>}
+  {showToc && <script is:inline>if(matchMedia('(min-width:1240px)').matches)document.querySelector('.toc').open=true</script>}
   <div class="prose"><Content /></div>
   {isWeather && (
     <section class="wx" id="live-forecast" aria-live="polite">
@@ -40,12 +42,25 @@ const isWeather = postUrl(post) === '/tbilisi-amindi/';
       {d.faq.map(f => <details class="faq-item"><summary><h3>{f.q}</h3></summary><p>{f.a}</p></details>)}
     </section>
   )}
+  {d.tags.length > 0 && <div class="tags art-tags">{d.tags.map(t => <a class="tag" href={"/tags/" + tagSlug(t) + "/"}>#{t}</a>)}</div>}
 </article>
 <Share title={d.title} url={url} />
 <Subscribe />
-{related.length > 0 && <section class="related"><h2 style="font-size:1.2rem">მსგავსი ჩანაწერები</h2>{related.map(p => <PostCard post={p} />)}</section>}
+{related.length > 0 && <section class="related"><h2 class="sec">წაიკითხე შემდეგ</h2><div class="posts">{related.map(p => <PostCard post={p} as="h3" />)}</div></section>}
 <Comments />
-<p style="margin-top:40px"><a href="/">← ყველა ჩანაწერი</a></p>
+<p style="margin:26px 0 0"><a class="chip" href={"/category/" + d.category + "/"}>ყველა ჩანაწერი: {CATEGORIES[d.category]}</a></p>
+{showToc && (
+  <script is:inline>
+  (function () {
+    if (!('IntersectionObserver' in window) || !matchMedia('(min-width:1240px)').matches) return;
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', decodeURIComponent(a.hash.slice(1)) === e.target.id); }); });
+    }, { rootMargin: '-70px 0px -70% 0px' });
+    document.querySelectorAll('.prose h2[id],.prose h3[id]').forEach(function (h) { io.observe(h); });
+  })();
+  </script>
+)}
 {isWeather && (
   <script is:inline>
     const WMO = {0:'მოწმენდილი',1:'უმეტესად მოწმენდილი',2:'ნაწილობრივ ღრუბლიანი',3:'ღრუბლიანი',45:'ნისლი',48:'ნისლი',51:'სუსტი ჟინჟღლი',53:'ჟინჟღლი',55:'ძლიერი ჟინჟღლი',61:'სუსტი წვიმა',63:'წვიმა',65:'ძლიერი წვიმა',71:'სუსტი თოვლი',73:'თოვლი',75:'ძლიერი თოვლი',77:'თოვლის მარცვლები',80:'სუსტი თავსხმა',81:'თავსხმა',82:'ძლიერი თავსხმა',85:'თოვლის თავსხმა',86:'ძლიერი თოვლის თავსხმა',95:'ჭექა-ქუხილი',96:'ჭექა-ქუხილი სეტყვით',99:'ძლიერი ჭექა-ქუხილი სეტყვით'};
@@ -75,9 +90,24 @@ const isWeather = postUrl(post) === '/tbilisi-amindi/';
 .wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
 .wx :global(.wx-day){display:flex;flex-direction:column;gap:2px;background:var(--chip);border-radius:10px;padding:8px 6px;text-align:center;font-size:.82rem;min-width:0;overflow-wrap:anywhere}
 @media (max-width:640px){.wx-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.faq{margin-top:36px}
-.faq-item{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:10px;background:var(--card)}
-.faq-item summary{cursor:pointer}
-.faq-item summary h3{display:inline;font-size:1.02rem}
-.faq-item p{margin:8px 0 4px}
+.art-t{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;line-height:1.4;margin:0 0 8px}
+/* სარჩევი: ტელეფონზე დაკეცილია, ფართო ეკრანზე ტექსტის გვერდით მოგყვება */
+article{position:relative}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 24px}
+.toc summary{cursor:pointer;padding:11px 0;line-height:1.5}
+.toc ol{margin:0 0 12px;padding-left:22px;line-height:1.5}.toc li{padding:5px 0}.toc li::marker{color:var(--muted);font-size:.9em}.toc li.d3{margin-left:14px;list-style:circle}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover,.toc a.on{color:var(--accent)}
+@media (min-width:1240px){
+  .toc-rail{position:absolute;left:calc(100% + 34px);top:0;bottom:0;width:calc(50vw - 360px - 34px - 30px);max-width:270px}
+  .toc{position:sticky;top:82px;margin:0;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 18px;font-size:.88rem;max-height:calc(100vh - 110px);overflow:auto}
+}
+.art-tags{margin-top:34px}
+.related{margin-top:40px;border-top:1px solid var(--line)}
+.faq{margin-top:44px}.faq>h2{font-size:1.38rem;margin:0 0 14px}
+.faq-item{border-bottom:1px solid var(--line)}.faq-item:first-of-type{border-top:1px solid var(--line)}
+.faq-item summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding:13px 0;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';margin-left:auto;flex:none;font-size:1.5rem;line-height:1;color:var(--accent)}.faq-item[open] summary::after{content:'−'}
+.faq-item summary h3{font-family:var(--font-body);font-synthesis:weight;letter-spacing:0;margin:0;font-size:1.03rem;line-height:1.5;text-wrap:pretty}
+.faq-item p{margin:0 0 16px;color:var(--muted)}
 </style>

@@ -1,10 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro'; import ToolKit from '../../components/ToolKit.astro';
+import Base from '../../layouts/Base.astro'; import ToolKit from '../../components/ToolKit.astro'; import ToolSticky from '../../components/ToolSticky.astro';
 ---
 <Base title="მარჟის, ნაცენისა და ფასის კალკულატორი" description="გამოთვალე მარჟა, ნაცენი და გასაყიდი ფასი დღგ-ის გათვალისწინებით." image="/images/og-margin.png">
 <ToolKit />
-<p class="meta" style="margin:0"><a href="/tools/">← ხელსაწყოები</a></p>
-<h1 style="margin-top:4px">მარჟის, ნაცენისა და ფასის კალკულატორი</h1>
+<p class="crumbs"><a href="/">მთავარი</a> › <a href="/tools/">ხელსაწყოები</a></p>
+<h1>მარჟის, ნაცენისა და ფასის კალკულატორი</h1>
 <form class="tool-form" onsubmit="return false">
   <label>თვითღირებულება (ერთეულის)<input id="cost" type="number" inputmode="decimal" min="0" step="any" value="80" /></label>
   <label>რას ვიცით?<select id="mode"><option value="price" selected>გასაყიდ ფასს (დღგ-ის გარეშე)</option><option value="margin">სასურველ მარჟას (%)</option><option value="markup">სასურველ ნაცენს (%)</option></select></label>
@@ -22,7 +22,7 @@ import Base from '../../layouts/Base.astro'; import ToolKit from '../../componen
   <div><span>ჯამური მოგება</span><b id="oQ"></b></div>
 </div>
 <p id="warn" class="note" hidden></p>
-<button type="button" id="copy" class="chip">🔗 ბმულის კოპირება</button> <span id="copied" class="meta" aria-live="polite"></span>
+<button type="button" id="copy" class="chip">ბმულის კოპირება</button> <span id="copied" class="meta" aria-live="polite"></span>
 <h2>რა განსხვავებაა მარჟასა და ნაცენს შორის?</h2>
 <p><b>მარჟა</b> არის მოგების წილი გასაყიდ ფასში: (ფასი − თვითღირებულება) ÷ ფასი. <b>ნაცენი</b> არის მოგების წილი თვითღირებულებაში: (ფასი − თვითღირებულება) ÷ თვითღირებულება. მაგალითად, 80 ₾-ად შეძენილი პროდუქტი 100 ₾-ად თუ იყიდება, მარჟა 20%-ია, ნაცენი კი — 25%.</p>
 <p class="meta">დღგ-ის ნაგულისხმევი განაკვეთი (18%) საქართველოს მოქმედ განაკვეთს შეესაბამება. თუ დღგ-ის გადამხდელი არ ხარ, მიუთითე 0.</p>
@@ -40,4 +40,5 @@ GT.state(['cost','mode','v','qty','vat','c'],()=>{const cur=$('c').value,f=v=>fm
   const w=$('warn');w.hidden=!(mode==='margin'&&num('v')>=100)&&!(g<0);w.textContent=g<0?'ფასი თვითღირებულებაზე დაბალია — ერთეულზე ზარალი გაქვს.':'მარჟა 100%-ს ვერ მიაღწევს ან გადააჭარბებს — შეამცირე მნიშვნელობა.';});
 GT.copy($('copy'),$('copied'));})();
 </script>
+<ToolSticky />
 </Base>

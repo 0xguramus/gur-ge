@@ -1,21 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CATEGORIES } from '../lib/site';
-const ICONS: Record<string, string> = { psychology: '🧠', health: '🌿', business: '📈', notes: '📝' };
+import { CATEGORIES, CATEGORY_ICONS } from '../lib/site';
 ---
 <Base seoTitle="გვერდი ვერ მოიძებნა — genius.ge" title="გვერდი ვერ მოიძებნა" description="სამწუხაროდ, ეს გვერდი ვერ მოიძებნა. დაბრუნდი მთავარ გვერდზე ან გამოიყენე ძიება." noindex>
   <section class="nf">
     <p class="nf-code" aria-hidden="true">404</p>
     <h1>გვერდი ვერ მოიძებნა</h1>
-    <p>სამწუხაროდ, მისამართი, რომელიც გახსენი, არ არსებობს ან გადატანილია. სცადე ძიება ან აირჩიე ერთ-ერთი კატეგორია.</p>
+    <p>სამწუხაროდ, მისამართი, რომელიც გახსენი, არ არსებობს ან გადატანილია. სცადე ძიება.</p>
+    <form class="nf-s" action="/search/" role="search"><input type="search" name="q" placeholder="რას ეძებდი?" aria-label="საძიებო სიტყვა" enterkeyhint="search" /><button class="chip active">ძიება</button></form>
+    <h2 class="sec">ან გადახედე კატეგორიებს</h2>
     <div class="chips" style="justify-content:center">
-      <a class="chip active" href="/">მთავარი გვერდი</a>
-      <a class="chip" href="/search/">🔍 ძიება</a>
-      <a class="chip" href="/tools/">ხელსაწყოები</a>
-    </div>
-    <h2 style="font-size:1.15rem">კატეგორიები</h2>
-    <div class="chips" style="justify-content:center">
-      {Object.entries(CATEGORIES).map(([k, v]) => <a class="chip" href={"/category/" + k + "/"}>{ICONS[k]} {v}</a>)}
+      {Object.entries(CATEGORIES).map(([k, v]) => <a class="chip" href={"/category/" + k + "/"}>{CATEGORY_ICONS[k as keyof typeof CATEGORY_ICONS]} {v}</a>)}
     </div>
   </section>
 </Base>
@@ -23,5 +18,7 @@ const ICONS: Record<string, string> = { psychology: '🧠', health: '🌿', busi
 .nf{text-align:center;padding:20px 0}
 .nf-code{font-family:var(--font-head);font-size:4.5rem;line-height:1;margin:0;color:var(--accent);font-weight:600}
 .nf h1{margin:8px 0 12px}
-.nf p{color:var(--muted)}
+.nf p:not(.nf-code){color:var(--muted)}
+.nf-s{display:flex;gap:8px;max-width:440px;margin:22px auto 0}
+.nf-s input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg)}
 </style>

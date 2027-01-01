@@ -1,30 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getTags } from '../lib/site';
+const popular = (await getTags()).slice(0, 10);
 ---
 <Base title="ძიება" description="მოძებნე ჩანაწერები genius.ge-ზე.">
-  <h1 style="margin-top:0">ძიება</h1>
-  <input id="q" type="search" placeholder="რას ეძებ?" aria-label="საძიებო სიტყვა" autocomplete="off" enterkeyhint="search"
-    style="width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)" />
-  <p id="info" class="meta"></p>
-  <div id="res"></div>
+  <h1>ძიება</h1>
+  <form role="search" class="s-form" onsubmit="this.q.blur();return false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+    <input id="q" name="q" type="search" placeholder="მაგალითად: ძილი, თმის მოვლა" aria-label="საძიებო სიტყვა" autocomplete="off" enterkeyhint="search" />
+  </form>
+  <p id="info" class="meta" role="status"></p>
+  <div id="res" class="posts"></div>
+  <section id="pop"><h2 class="sec">ხშირი თემები</h2><div class="chips">{popular.map(t => <a class="chip" href={`/tags/${t.slug}/`}>{t.name}</a>)}</div></section>
   <script is:inline>
   (function(){
-    const q=document.getElementById('q'),res=document.getElementById('res'),info=document.getElementById('info');let idx=null;
+    const $=id=>document.getElementById(id),q=$('q'),res=$('res'),info=$('info'),pop=$('pop');let idx=null,failed=false;
     const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const norm=s=>(s||'').toLowerCase();
-    function snippet(b,w){const i=norm(b).indexOf(w);if(i<0)return '';const s=Math.max(0,i-60);return (s?'…':'')+esc(b.slice(s,i+120))+'…'}
+    // ლათინურით აკრეფილი ქართული: dzili → ძილი
+    const PAIRS=[["ch'",'ჭ'],["ts'",'წ'],['dz','ძ'],['gh','ღ'],['sh','შ'],['ch','ჩ'],['ts','ც'],['zh','ჟ'],['kh','ხ']];
+    const ONE={a:'ა',b:'ბ',g:'გ',d:'დ',e:'ე',v:'ვ',z:'ზ',t:'თ',i:'ი',k:'კ',l:'ლ',m:'მ',n:'ნ',o:'ო',p:'პ',r:'რ',s:'ს',u:'უ',f:'ფ',q:'ქ',y:'ყ',c:'ც',w:'წ',x:'ხ',j:'ჯ',h:'ჰ'};
+    const ka=w=>{for(const [a,b] of PAIRS)w=w.split(a).join(b);return w.replace(/[a-z]/g,c=>ONE[c]||c)};
+    // ბრუნვის დაბოლოებას ვაცილებთ, რომ „ძილი“ „ძილის“-საც პოულობდეს
+    const END=['ებისთვის','ისთვის','ებიდან','ების','ებში','ებზე','ებით','ებმა','ებს','იდან','ები','ის','ით','ში','ზე','მა','ად','ს','ი','ა','ე','ო','უ'];
+    const stem=w=>{if(!/[ა-ჰ]/.test(w))return w;for(const e of END)if(w.endsWith(e)&&w.length-e.length>=3)return w.slice(0,-e.length);return w};
+    const forms=w=>{const f=[stem(w)];if(/^[a-z']+$/.test(w)){const k=ka(w);f.push(stem(k));if(/[tpk]/.test(w))f.push(stem(k.replace(/თ/g,'ტ')),stem(k.replace(/პ/g,'ფ').replace(/კ/g,'ქ')))}return [...new Set(f)]};
+    const has=(s,f)=>f.some(x=>s.includes(x));
+    function hl(text,words){const all=words.flat().map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).filter(x=>x.length>1);if(!all.length)return esc(text);
+      return text.split(new RegExp('('+all.join('|')+')','gi')).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')}
+    function snippet(b,words){const B=norm(b);let i=-1;for(const x of words.flat()){i=B.indexOf(x);if(i>=0)break}if(i<0)return '';
+      let s=Math.max(0,i-60);if(s)s=b.indexOf(' ',s)+1;let e=b.indexOf(' ',i+110);if(e<0)e=b.length;return (s?'…':'')+hl(b.slice(s,e),words)+(e<b.length?'…':'')}
     function go(){const v=q.value.trim();history.replaceState(null,'',v?'?q='+encodeURIComponent(v):location.pathname);
+      if(failed)return;
+      if(!v){res.innerHTML='';info.textContent='';pop.hidden=false;return}
       if(!idx){info.textContent='იტვირთება…';return}
-      if(!v){res.innerHTML='';info.textContent='ჩაწერე საძიებო სიტყვა.';return}
-      const words=norm(v).split(/\s+/).filter(Boolean);
+      const words=norm(v).split(/\s+/).filter(Boolean).map(forms);
       const hits=idx.map(p=>{const T=norm(p.t),D=norm(p.d),G=norm(p.g.join(' ')),B=norm(p.b);let s=0;
-        for(const w of words){const a=(T.includes(w)?5:0)+(G.includes(w)?4:0)+(D.includes(w)?3:0)+(B.includes(w)?1:0);if(!a)return null;s+=a}return {p,s}})
+        for(const w of words){const a=(has(T,w)?5:0)+(has(G,w)?4:0)+(has(D,w)?3:0)+(has(B,w)?1:0);if(!a)return null;s+=a}return {p,s}})
         .filter(Boolean).sort((a,b)=>b.s-a.s);
-      info.textContent=hits.length?`ნაპოვნია: ${hits.length}`:'ვერაფერი მოიძებნა. სცადე სხვა სიტყვა.';
-      res.innerHTML=hits.map(({p})=>`<a class="card" href="${p.u}"><div class="meta"><b>${esc(p.c)}</b> · ${esc(p.dt)}</div><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p>${snippet(p.b,words[0])?`<p class="meta" style="margin-top:6px">${snippet(p.b,words[0])}</p>`:''}</a>`).join('');}
-    q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',go);
-    fetch('/search.json').then(r=>r.json()).then(d=>{idx=d;go()}).catch(()=>info.textContent='ძიების ინდექსი ვერ ჩაიტვირთა.');
-    if(!q.value)q.focus();
+      pop.hidden=hits.length>0;
+      info.textContent=hits.length?'ნაპოვნია '+hits.length+' ჩანაწერი':'„'+v+'“ ვერ მოიძებნა. სცადე უფრო მოკლე ან სხვა სიტყვა.';
+      res.innerHTML=hits.map(({p})=>{const sn=words.some(w=>has(norm(p.t)+norm(p.d),w))?hl(p.d,words):snippet(p.b,words)||esc(p.d);
+        return `<article class="post no-img"><div><p class="meta"><b>${esc(p.c)}</b> · ${esc(p.dt)}</p><h2 class="post-t"><a href="${esc(p.u)}">${hl(p.t,words)}</a></h2><p class="post-d" style="display:block">${sn}</p></div></article>`}).join('');}
+    q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',go);go();
+    fetch('/search.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{idx=d;go()}).catch(()=>{failed=true;info.textContent='ძიება ახლა ვერ ჩაიტვირთა. გვერდი განაახლე და ხელახლა სცადე.'});
+    if(!q.value&&matchMedia('(pointer:fine)').matches)q.focus();
   })();
   </script>
 </Base>
+<style>
+.s-form{position:relative;margin:0 0 10px}
+.s-form svg{position:absolute;left:15px;top:50%;width:21px;height:21px;margin-top:-10.5px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;pointer-events:none}
+.s-form input{width:100%;font:inherit;font-size:17px;min-height:54px;padding:8px 14px 8px 47px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg)}
+.s-form input:focus{outline:3px solid var(--accent);outline-offset:-1px;border-color:transparent}
+#info{margin:0;min-height:1.7em}
+</style>

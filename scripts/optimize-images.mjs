@@ -2,7 +2,7 @@
 import sharp from 'sharp';
 import { readdir, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-const SRC = 'public/images', OUT = 'public/_img', WIDTHS = [480, 960, 1440];
+const SRC = 'public/images', OUT = 'public/_img', WIDTHS = [240, 480, 960, 1440];
 await mkdir(OUT, { recursive: true });
 const files = (await readdir(SRC)).filter(f => /\.(jpe?g|png|webp)$/i.test(f));
 for (const f of files) {

@@ -1,10 +1,15 @@
 ---
+// ერთი რიგი ჩანაწერების სიაში. as: სათაურის დონე (h2/h3)
 import Img from '../components/Img.astro';
-import { postUrl, CATEGORIES, fmt, readingTime, rtLabel } from '../lib/site';
-const { post } = Astro.props; const d = post.data;
+import { postUrl, CATEGORIES, CATEGORY_ICONS, fmt, readingTime, postImage } from '../lib/site';
+const { post, as: H = 'h2', showCat = true } = Astro.props; const d = post.data;
+const img = postImage(d.image);
 ---
-<a class="card" href={postUrl(post)} data-cat={d.category}>
-  {d.image && <Img class="thumb" src={d.image} alt={d.imageAlt || d.title} sizes="(max-width: 800px) 100vw, 760px" />}
-  <div class="meta"><b>{CATEGORIES[d.category]}</b> · {fmt(d.date)} · {rtLabel(readingTime(post.body))}{post.id.startsWith('example') && <span class="example">ნიმუში</span>}</div>
-  <h2>{d.title}</h2><p>{d.description}</p>
-</a>
+<article class="post">
+  <div class="post-img" aria-hidden="true">{img ? <Img src={img} alt="" sizes="(max-width: 599px) 104px, 148px" /> : CATEGORY_ICONS[d.category]}</div>
+  <div>
+    <p class="meta">{showCat && <><b>{CATEGORIES[d.category]}</b> · </>}<span class="d-date">{fmt(d.date)} · </span>{readingTime(post.body)} წთ{post.id.startsWith('example') && <span class="example">ნიმუში</span>}</p>
+    <H class="post-t"><a href={postUrl(post)}>{d.title}</a></H>
+    <p class="post-d">{d.description}</p>
+  </div>
+</article>

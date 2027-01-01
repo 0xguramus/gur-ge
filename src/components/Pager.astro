@@ -1,0 +1,20 @@
+---
+// გვერდების ნავიგაცია: წინა, ნომრები, შემდეგი. პირველი გვერდი მთავარია.
+const { page, totalPages } = Astro.props;
+const href = (n: number) => n === 1 ? '/' : `/page/${n}/`;
+const nums = [...new Set([1, page - 1, page, page + 1, totalPages])].filter(n => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+const items = nums.flatMap((n, i) => i && n - nums[i - 1] > 1 ? [0, n] : [n]);
+---
+{totalPages > 1 && (
+  <nav class="pager" aria-label="გვერდები">
+    {page > 1 && <a class="chip" rel="prev" href={href(page - 1)} aria-label="წინა გვერდი">←</a>}
+    {items.map(n => n === 0 ? <span aria-hidden="true">…</span> : n === page
+      ? <span class="chip active" aria-current="page"><span class="sr">გვერდი </span>{n}</span>
+      : <a class="chip" href={href(n)}><span class="sr">გვერდი </span>{n}</a>)}
+    {page < totalPages && <a class="chip next" rel="next" href={href(page + 1)}>შემდეგი →</a>}
+  </nav>
+)}
+<style>
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:30px 0 0;color:var(--muted)}
+.pager .chip{min-width:44px;min-height:44px;justify-content:center}
+</style>

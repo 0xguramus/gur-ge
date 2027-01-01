@@ -2,8 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import { getTags } from '../../lib/site';
 const tags = await getTags();
+// ხშირი თემები ცალკე, ერთჯერადი თეგები კი ანბანის რიგით ქვემოთ
+const main = tags.filter(t => t.count >= 3), rest = tags.filter(t => t.count < 3).sort((a, b) => a.name.localeCompare(b.name, 'ka'));
 ---
 <Base title="თეგები" description="ყველა თეგი genius.ge-ზე.">
-  <h1 style="margin-top:0">თეგები</h1>
-  {tags.length ? <div class="chips">{tags.map(t => <a class="chip" href={`/tags/${t.slug}/`}>#{t.name} <span class="meta">({t.count})</span></a>)}</div> : <p class="meta">თეგები ჯერ არ არის.</p>}
+  <h1>თეგები</h1>
+  {!tags.length && <p class="meta">თეგები ჯერ არ არის.</p>}
+  {main.length > 0 && <div class="chips">{main.map(t => <a class="chip" href={`/tags/${t.slug}/`}>{t.name} <span class="n">{t.count}</span></a>)}</div>}
+  {rest.length > 0 && <><h2 class="sec">{main.length ? 'სხვა თემები' : 'თემები'}</h2><ul class="az">{rest.map(t => <li><a href={`/tags/${t.slug}/`}>{t.name}</a></li>)}</ul></>}
 </Base>
+<style>
+.n{font-size:.8rem;opacity:.7}
+.az{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.az a{display:block;padding:7px 0;color:var(--fg);text-decoration:none;overflow-wrap:anywhere;line-height:1.5;font-size:.95rem}.az a:hover{color:var(--accent);text-decoration:underline}
+@media (min-width:600px){.az{columns:3}}
+</style>

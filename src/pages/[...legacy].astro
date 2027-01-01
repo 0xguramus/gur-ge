@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticlePost from '../components/ArticlePost.astro';
-import { getPosts, postUrl, CATEGORIES, SITE } from '../lib/site';
+import { getPosts, postUrl, postImage, CATEGORIES, SITE } from '../lib/site';
 // ძველი მისამართები (legacyPath), მაგ. /rustavi-2-live/
 export async function getStaticPaths() {
   return (await getPosts()).filter(p => p.data.legacyPath).map(post => ({
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props; const d = post.data;
 const site = Astro.site ?? new URL('https://genius.ge');
 const url = new URL(postUrl(post), site).href;
-const img = new URL(d.image || '/images/og-default.png', site).href;
+const img = new URL(postImage(d.image) || '/images/og-default.png', site).href;
 const iso = (x: Date) => x.toISOString().slice(0, 10);
 const graph: any[] = [
   {
@@ -36,6 +36,6 @@ if (d.faq.length) graph.push({
 });
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
-<Base title={d.title} seoTitle={d.seoTitle} description={d.description} image={d.image} ogType="article" jsonLd={jsonLd}>
+<Base title={d.title} seoTitle={d.seoTitle} description={d.description} image={postImage(d.image)} ogType="article" jsonLd={jsonLd}>
   <ArticlePost post={post} />
 </Base>

@@ -1,10 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro'; import ToolKit from '../../components/ToolKit.astro';
+import Base from '../../layouts/Base.astro'; import ToolKit from '../../components/ToolKit.astro'; import ToolSticky from '../../components/ToolSticky.astro';
 ---
 <Base title="სესხისა და იპოთეკის კალკულატორი" description="გამოთვალე ყოველთვიური შენატანი, ჯამური პროცენტი და დაფარვის გრაფიკი — ანუიტეტური ან დიფერენცირებული სქემით." image="/images/og-loan.png">
 <ToolKit />
-<p class="meta" style="margin:0"><a href="/tools/">← ხელსაწყოები</a></p>
-<h1 style="margin-top:4px">სესხისა და იპოთეკის კალკულატორი</h1>
+<p class="crumbs"><a href="/">მთავარი</a> › <a href="/tools/">ხელსაწყოები</a></p>
+<h1>სესხისა და იპოთეკის კალკულატორი</h1>
 <form class="tool-form" onsubmit="return false">
   <label>ქონების ფასი<input id="price" type="number" inputmode="decimal" min="0" step="any" value="150000" /></label>
   <label>თანამონაწილეობა (%)<input id="down" type="number" inputmode="decimal" min="0" max="100" step="any" value="20" /></label>
@@ -22,7 +22,7 @@ import Base from '../../layouts/Base.astro'; import ToolKit from '../../componen
 </div>
 <div class="tool-bar" aria-hidden="true"><i id="bP" style="background:var(--muted);opacity:.55"></i><i id="bI" style="background:var(--accent)"></i></div>
 <p class="meta" id="split" style="margin-top:0"></p>
-<button type="button" id="copy" class="chip">🔗 ბმულის კოპირება</button> <span id="copied" class="meta" aria-live="polite"></span>
+<button type="button" id="copy" class="chip">ბმულის კოპირება</button> <span id="copied" class="meta" aria-live="polite"></span>
 <h2>დაფარვის გრაფიკი წლების მიხედვით</h2>
 <div class="tool-table"><table><thead><tr><th>წელი</th><th>ძირი</th><th>პროცენტი</th><th>ჯამი</th><th>ნაშთი</th></tr></thead><tbody id="ty"></tbody></table></div>
 <details class="more"><summary>ყოველთვიური გრაფიკი</summary>
@@ -47,4 +47,5 @@ GT.state(['price','down','r','y','t','c'],()=>{const cur=$('c').value,f=v=>fmtN(
   $('ty').innerHTML=yr;$('tm').innerHTML=rows.map(r=>`<tr><td>${r.k}</td><td>${f(r.pay)}</td><td>${f(r.p)}</td><td>${f(r.int)}</td><td>${f(r.bal)}</td></tr>`).join('');});
 GT.copy($('copy'),$('copied'));})();
 </script>
+<ToolSticky />
 </Base>

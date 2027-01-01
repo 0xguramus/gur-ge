@@ -7,7 +7,7 @@ if (!page) throw new Error('src/content/pages/about.md is missing');
 const { Content } = await render(page);
 ---
 <Base title={page.data.title} description={page.data.description} image={page.data.image}>
-  <h1 style="margin-top:0">{page.data.title}</h1>
+  <h1>{page.data.title}</h1>
   {page.data.image && <figure class="hero"><Img src={page.data.image} alt={page.data.title} loading="eager" /></figure>}
   <div class="prose"><Content /></div>
 </Base>

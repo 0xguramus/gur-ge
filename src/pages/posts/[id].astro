@@ -3,17 +3,17 @@ import Base from '../../layouts/Base.astro';
 import ArticlePost from '../../components/ArticlePost.astro';
 import ProductPost from '../../components/ProductPost.astro';
 import { render } from 'astro:content';
-import { getPosts } from '../../lib/site';
+import { getPosts, postImage } from '../../lib/site';
 // ძველი მისამართის მქონე ჩანაწერები /posts/<id>/-ზე არ ქვეყნდება (იხ. public/_redirects — 301 ძველ მისამართზე)
 export async function getStaticPaths() { return (await getPosts()).filter(p => !p.data.legacyPath).map(post => ({ params: { id: post.id }, props: { post } })); }
 const { post } = Astro.props; const { headings } = await render(post); const d = post.data;
 ---
 {d.layout === 'apple' ? (
-<Base title={d.title} description={d.description} image={d.image} variant="apple">
+<Base title={d.title} description={d.description} image={postImage(d.image)} variant="apple">
   <ProductPost post={post} Content={(await render(post)).Content} headings={headings} url={new URL("/posts/" + post.id + "/", Astro.site).href} />
 </Base>
 ) : (
-<Base title={d.title} description={d.description} image={d.image}>
+<Base title={d.title} description={d.description} image={postImage(d.image)}>
   <ArticlePost post={post} />
 </Base>
 )}

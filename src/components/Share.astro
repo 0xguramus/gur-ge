@@ -10,18 +10,19 @@ const links = [
 ];
 ---
 <div class="share" data-url={url} data-title={title}>
-  <span class="meta">გაზიარება:</span>
-  <button type="button" class="chip share-native" hidden>📤 გაზიარება</button>
-  {links.map(([n, h]) => <a class="chip" href={h} target="_blank" rel="noopener noreferrer">{n}</a>)}
-  <button type="button" class="chip share-copy">🔗 ბმულის კოპირება</button>
+  <span class="meta share-l">გაზიარება:</span>
+  <button type="button" class="chip share-native" hidden>გაზიარება</button>
+  {links.map(([n, h]) => <a class:list={['chip', { alt: n !== 'Facebook' }]} href={h} target="_blank" rel="noopener noreferrer">{n}</a>)}
+  <button type="button" class="chip share-copy">ბმულის კოპირება</button>
   <span class="meta share-ok" aria-live="polite"></span>
 </div>
-<style>.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:32px 0 0}.share .chip{font-size:.82rem;padding:4px 12px}</style>
+<style>.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:32px 0 0}/* სადაც ტელეფონის საკუთარი „გაზიარება“ მუშაობს, დანარჩენი ქსელები იქვეა და ცალკე ღილაკები ზედმეტია */
+.share.native .alt,.share.native .share-l{display:none}</style>
 <script is:inline>
 document.querySelectorAll('.share').forEach(el=>{
   const url=location.origin+location.pathname,title=el.dataset.title,nb=el.querySelector('.share-native'),ok=el.querySelector('.share-ok');
   const enc=encodeURIComponent(el.dataset.url);el.querySelectorAll('a.chip').forEach(a=>a.href=a.href.split(enc).join(encodeURIComponent(url)));
-  if(navigator.share){nb.hidden=false;nb.onclick=()=>navigator.share({title,url}).catch(()=>{})}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){nb.hidden=false;el.classList.add('native');nb.onclick=()=>navigator.share({title,url}).catch(()=>{})}
   el.querySelector('.share-copy').onclick=async()=>{let s=false;try{await navigator.clipboard.writeText(url);s=true}catch(e){const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{s=document.execCommand('copy')}catch(_){}t.remove()}
     ok.textContent=s?'დაკოპირდა ✓':'ვერ დაკოპირდა';setTimeout(()=>ok.textContent='',2500)};
 });

@@ -1,0 +1,27 @@
+---
+// ტელეფონზე: მთავარი შედეგი ეკრანის ბოლოში ჩანს, სანამ შედეგების ბლოკამდე ჩასქროლავ.
+// from: შედეგების კონტეინერი, pick: მთავარი მაჩვენებლების სელექტორი (პირველი ხილული გამოიყენება)
+const { from = '.tool-res', pick = '.hl' } = Astro.props;
+---
+<a class="tool-sticky" id="tool-sticky" href="#result" data-from={from} data-pick={pick} hidden><span></span><b></b></a>
+<style is:global>
+.tool-sticky{display:none}
+@media (max-width:700px){.tool-sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;border-radius:14px;background:var(--fg);color:var(--bg);text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);line-height:1.35}
+.tool-sticky span{font-size:.84rem;opacity:.85}.tool-sticky b{font-size:1.08rem;text-align:right;font-variant-numeric:tabular-nums}}
+</style>
+<script is:inline>
+(function () {
+  var bar = document.getElementById('tool-sticky'), box = document.querySelector(bar.dataset.from);
+  if (!box || !('IntersectionObserver' in window)) return;
+  box.id = 'result';
+  function draw() {
+    var el = [].slice.call(box.querySelectorAll(bar.dataset.pick)).filter(function (x) { return getComputedStyle(x).display !== 'none'; })[0];
+    if (!el) return;
+    bar.firstChild.textContent = el.querySelector('span').textContent; bar.lastChild.textContent = el.querySelector('b').textContent;
+  }
+  new MutationObserver(draw).observe(box, { subtree: true, childList: true, characterData: true });
+  document.addEventListener('click', function () { setTimeout(draw); });
+  new IntersectionObserver(function (es) { var e = es[es.length - 1]; bar.hidden = e.isIntersecting || e.boundingClientRect.top < 0; }, { rootMargin: '0px 0px -40px 0px' }).observe(box);
+  draw();
+})();
+</script>

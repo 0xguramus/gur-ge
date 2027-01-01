@@ -3,7 +3,7 @@
 <body><script>
 const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||900),us=(q.get('u')||'/').split('|'),ss=(q.get('s')||'').split('|');
 localStorage.setItem('theme',q.get('t')||'light');
-us.forEach((u,i)=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src=u;f.onload=()=>{const d=f.contentDocument,k=q.get('c');
+us.forEach((u,i)=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.width=w;f.height=h;f.src=u;f.onload=()=>{const d=f.contentDocument,k=q.get('c');
  setTimeout(()=>{const e=f.contentWindow,s=ss[i]||0;if(isNaN(+s)){const t=d.querySelector(s);t&&t.scrollIntoView()}else e.scrollTo(0,+s);if(k){const b=d.querySelector(k);b&&b.click()}
  document.title='ready '+us.map((_,j)=>{const x=document.querySelectorAll('iframe')[j].contentDocument;return x?x.documentElement.scrollWidth+'x'+x.documentElement.scrollHeight:'-'}).join(' ')},900)};document.body.append(f)});
 </script>

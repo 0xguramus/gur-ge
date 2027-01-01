@@ -10,7 +10,7 @@ const here = Astro.url.pathname;
 const nav = [
   ...Object.entries(CATEGORIES).map(([k, v]) => ({ href: `/category/${k}/`, label: v as string, icon: k })),
   { href: '/tools/', label: 'ხელსაწყოები', icon: 'tools' },
-  { href: '/about/', label: 'ჩემ შესახებ', icon: 'notes' },
+  { href: '/about/', label: 'ჩემ შესახებ', icon: 'about' },
 ];
 const calc = [['loan', 'სესხი და იპოთეკა'], ['compound-interest', 'რთული პროცენტი'], ['bmi-calories', 'BMI და კალორიები'], ['margin', 'მარჟა და ფასი']];
 const current = (href: string) => here === href ? 'page' : here.startsWith(href) ? 'true' : undefined;
@@ -57,8 +57,8 @@ const current = (href: string) => here === href ? 'page' : here.startsWith(href)
 [data-theme=dark]{color-scheme:dark;--bg:#121215;--fg:#f0eff3;--muted:#a9a7b3;--card:#1b1b20;--line:#2c2c34;--accent:#f08da2;--on-accent:#23090f;--chip:#232329;--mark:#5f4a18;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.7);--mix:15%}
 /* თითო კატეგორიას თავისი ფერი აქვს: --c ტექსტისა და ხატულისთვის, --tint ფონისთვის */
 [data-cat]{--c:var(--accent);--tint:color-mix(in srgb,var(--c) var(--mix),var(--card))}
-[data-cat=psychology]{--c:#6450c4}[data-cat=health]{--c:#22734e}[data-cat=business]{--c:#9a560c}[data-cat=tools]{--c:#1f6391}
-[data-theme=dark] [data-cat=psychology]{--c:#b3a6ff}[data-theme=dark] [data-cat=health]{--c:#7bd3a4}[data-theme=dark] [data-cat=business]{--c:#f2b56d}[data-theme=dark] [data-cat=tools]{--c:#86c5ee}
+[data-cat=psychology]{--c:#6450c4}[data-cat=health]{--c:#22734e}[data-cat=business]{--c:#9a560c}[data-cat=tools]{--c:#1f6391}[data-cat=about]{--c:#5d5866}
+[data-theme=dark] [data-cat=psychology]{--c:#b3a6ff}[data-theme=dark] [data-cat=health]{--c:#7bd3a4}[data-theme=dark] [data-cat=business]{--c:#f2b56d}[data-theme=dark] [data-cat=tools]{--c:#86c5ee}[data-theme=dark] [data-cat=about]{--c:#bcb6c6}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px;interpolate-size:allow-keywords}
 ::selection{background:var(--accent);color:var(--on-accent)}

@@ -1,9 +1,11 @@
 <!doctype html><meta charset="utf-8"><title>frames</title>
-<style>body{margin:0;background:#777;display:flex;gap:16px;padding:8px;align-items:flex-start;width:max-content}iframe{border:0;background:#fff;flex:none}</style>
+<style>body{margin:0;background:#777;display:flex;gap:16px;padding:8px;align-items:flex-start;width:max-content}iframe{border:0;background:#fff;flex:none}pre{position:fixed;left:0;bottom:0;margin:0;background:#ff0;font:12px monospace;z-index:9;max-width:100%;white-space:pre-wrap}</style>
 <body><script>
-const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||900),us=(q.get('u')||'/').split('|'),ss=(q.get('s')||'').split('|');
-localStorage.setItem('theme',q.get('t')||'light');
-us.forEach((u,i)=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.width=w;f.height=h;f.src=u;f.onload=()=>{const d=f.contentDocument,k=q.get('c');
- setTimeout(()=>{const e=f.contentWindow,s=ss[i]||0;if(isNaN(+s)){const t=d.querySelector(s);t&&t.scrollIntoView()}else e.scrollTo(0,+s);if(k){const b=d.querySelector(k);b&&b.click()}
- document.title='ready '+us.map((_,j)=>{const x=document.querySelectorAll('iframe')[j].contentDocument;return x?x.documentElement.scrollWidth+'x'+x.documentElement.scrollHeight:'-'}).join(' ')},900)};document.body.append(f)});
+const q=new URLSearchParams(location.search),w=+(q.get('w')||390),h=+(q.get('h')||900),us=(q.get('u')||'/').split('|'),ss=(q.get('s')||'').split('|'),cs=(q.get('c')||'').split('|');
+localStorage.setItem('theme',q.get('t')||'light');const errs=[];
+setTimeout(()=>us.forEach((u,i)=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src=u;document.body.append(f);f.onload=()=>{const d=f.contentDocument,e=f.contentWindow;
+ const st=d.createElement('style');st.textContent='html{scrollbar-width:none;scroll-behavior:auto!important}';d.head.append(st);
+ setTimeout(()=>{const k=cs[i],s=ss[i]||0;if(k){const b=d.querySelector(k);b?b.click():errs.push('no '+k)}if(s){if(isNaN(+s)){const t=d.querySelector(s);t?t.scrollIntoView():errs.push('no '+s)}else e.scrollTo(0,+s)}
+ if(q.has('d')){const de=d.documentElement,o=[...d.querySelectorAll('body *')].filter(x=>{const r=x.getBoundingClientRect();return r.width&&r.right>w+1&&!x.closest('table,.tool-table,.ci-table,.sr')}).slice(0,3).map(x=>x.className||x.tagName),sm=[...d.querySelectorAll('a,button,input,select,summary')].filter(x=>{const r=x.getBoundingClientRect();return r.width&&r.height&&r.height<32&&!x.closest('.prose,.post,.feat-body,#top-ge-counter-container')}).map(x=>(x.className||x.tagName)+Math.round(x.getBoundingClientRect().height)).slice(0,6);
+ let p=document.querySelector('pre');if(!p){p=document.createElement('pre');document.body.append(p)}p.textContent+=u+' '+de.scrollWidth+'x'+de.scrollHeight+' over:'+o+' small:'+sm+' '+errs+'\n'}},900)}}),1200);
 </script>

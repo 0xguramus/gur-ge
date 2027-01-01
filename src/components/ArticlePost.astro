@@ -95,8 +95,8 @@ const img = postImage(d.image);
 article{position:relative}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 24px}
 .toc summary{cursor:pointer;padding:11px 0;line-height:1.5}
-.toc ol{margin:0 0 12px;padding-left:22px;line-height:1.5}.toc li{padding:5px 0}.toc li::marker{color:var(--muted);font-size:.9em}.toc li.d3{margin-left:14px;list-style:circle}
-.toc a{color:var(--fg);text-decoration:none}.toc a:hover,.toc a.on{color:var(--accent)}
+.toc ol{margin:0 0 12px;padding-left:22px;line-height:1.5}.toc li{padding:0}.toc li::marker{color:var(--muted);font-size:.9em}.toc li.d3{margin-left:14px;list-style:circle}
+.toc a{display:block;padding:6px 0;color:var(--fg);text-decoration:none}.toc a:hover,.toc a.on{color:var(--accent)}
 @media (min-width:1240px){
   .toc-rail{position:absolute;left:calc(100% + 34px);top:0;bottom:0;width:calc(50vw - 360px - 34px - 30px);max-width:270px}
   .toc{position:sticky;top:82px;margin:0;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 18px;font-size:.88rem;max-height:calc(100vh - 110px);overflow:auto}

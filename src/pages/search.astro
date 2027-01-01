@@ -23,7 +23,7 @@ const popular = (await getTags()).slice(0, 10);
     const ka=w=>{for(const [a,b] of PAIRS)w=w.split(a).join(b);return w.replace(/[a-z]/g,c=>ONE[c]||c)};
     // ბრუნვის დაბოლოებას ვაცილებთ, რომ „ძილი“ „ძილის“-საც პოულობდეს
     const END=['ებისთვის','ისთვის','ებიდან','ების','ებში','ებზე','ებით','ებმა','ებს','იდან','ები','ის','ით','ში','ზე','მა','ად','ს','ი','ა','ე','ო','უ'];
-    const stem=w=>{if(!/[ა-ჰ]/.test(w))return w;for(const e of END)if(w.endsWith(e)&&w.length-e.length>=3)return w.slice(0,-e.length);return w};
+    const stem=w=>{if(!/[ა-ჰ]/.test(w))return w;if(/^[^აეიოუ]{2}[აეიოუ]$/.test(w))return w.slice(0,2);for(const e of END)if(w.endsWith(e)&&w.length-e.length>=3)return w.slice(0,-e.length);return w};
     const forms=w=>{const f=[stem(w)];if(/^[a-z']+$/.test(w)){const k=ka(w);f.push(stem(k));if(/[tpk]/.test(w))f.push(stem(k.replace(/თ/g,'ტ')),stem(k.replace(/პ/g,'ფ').replace(/კ/g,'ქ')))}return [...new Set(f)]};
     // ჯერ სიტყვის დასაწყისში ვეძებთ (რომ „ძილი“ „მანძილს“ არ დაემთხვეს); თუ ვერაფერი ვიპოვეთ, სიტყვის შიგნითაც
     let inner=false;const L=/[ა-ჰa-z0-9]/i;

@@ -4,7 +4,7 @@ import { CF_ANALYTICS_TOKEN } from '../lib/config';
 // wide: მთავარი და სიების გვერდები (1080px); ჩვეულებრივ 720px — კითხვისთვის მოსახერხებელი სიგანე
 const { title, description = SITE.description, image, variant = 'default', seoTitle, ogType = 'website', jsonLd, noindex = false, wide = false } = Astro.props;
 const ogImage = new URL(image || '/images/og-default.png', Astro.site ?? Astro.url).href;
-const full = seoTitle || (title ? `${title} — ${SITE.title}` : SITE.title);
+const full = seoTitle || `${title || SITE.homeTitle} — ${SITE.title}`;
 const here = Astro.url.pathname;
 const nav = [
   ...Object.entries(CATEGORIES).map(([k, v]) => ({ href: `/category/${k}/`, label: v as string })),

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getTags } from '../lib/site';
 const popular = (await getTags()).slice(0, 10);
 ---
-<Base title="ძიება" description="მოძებნე ჩანაწერები genius.ge-ზე.">
+<Base title="ძიება" description="მოძებნე ჩანაწერები genius.ge-ზე." noindex>
   <h1>ძიება</h1>
   <form role="search" class="s-form" onsubmit="this.q.blur();return false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>

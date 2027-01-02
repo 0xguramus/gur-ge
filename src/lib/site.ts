@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-export const SITE = { title: 'genius.ge', description: 'პირადი ჩანაწერები ფსიქოლოგიაზე, ჯანსაღ ცხოვრებაზე, ბიზნესსა და მარკეტინგზე.' };
+export const SITE = { title: 'genius.ge', homeTitle: 'ფსიქოლოგია, ჯანსაღი ცხოვრება, ბიზნესი და რეცეპტები', description: 'პირადი ჩანაწერები ფსიქოლოგიაზე, ჯანსაღ ცხოვრებაზე, ბიზნესსა და მარკეტინგზე.' };
 export const CATEGORIES = {
   psychology: 'ფსიქოლოგია',
   health: 'ჯანსაღი ცხოვრება',

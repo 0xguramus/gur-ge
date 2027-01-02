@@ -27,7 +27,7 @@
 # Duplicate legacy slug redirect
 /3334-arqimandriti-giorgis-recepti-kibos-winaagmdeg-sauketeso-nayeni-2/ /3334-arqimandriti-giorgis-recepti-kibos-winaagmdeg-sauketeso-nayeni/ 301
 /3334-arqimandriti-giorgis-recepti-kibos-winaagmdeg-sauketeso-nayeni-2 /3334-arqimandriti-giorgis-recepti-kibos-winaagmdeg-sauketeso-nayeni/ 301
-# 2027-01: ძველი მისამართები, რომელთა თემაზეც საიტზე სტატია გვაქვს (SEO გეგმის 1-ლი ეტაპი)
+# 2027-01: ძველი მისამართები, რომელთა თემაზეც საიტზე სტატია გვაქვს (SEO გეგმის 1-ლი ეტაპი). ქართულ მისამართებს ორივე ჩანაწერი სჭირდება: %E1 და %e1
 /6424-kibos-es-retsepti-brazili/ /%E1%83%99%E1%83%98%E1%83%91%E1%83%9D%E1%83%A1-%E1%83%94%E1%83%A1-%E1%83%A0%E1%83%94%E1%83%AA%E1%83%94%E1%83%9E%E1%83%A2%E1%83%98-%E1%83%91%E1%83%A0%E1%83%90%E1%83%96%E1%83%98%E1%83%9A%E1%83%98/ 301
 /6424-kibos-es-retsepti-brazili /%E1%83%99%E1%83%98%E1%83%91%E1%83%9D%E1%83%A1-%E1%83%94%E1%83%A1-%E1%83%A0%E1%83%94%E1%83%AA%E1%83%94%E1%83%9E%E1%83%A2%E1%83%98-%E1%83%91%E1%83%A0%E1%83%90%E1%83%96%E1%83%98%E1%83%9A%E1%83%98/ 301
 /430-deil-karnegis-10-shesanishnavi-rcheva/ /%E1%83%93%E1%83%94%E1%83%98%E1%83%9A-%E1%83%99%E1%83%90%E1%83%A0%E1%83%9C%E1%83%94%E1%83%92%E1%83%98%E1%83%A1-10-%E1%83%A8%E1%83%94%E1%83%A1%E1%83%90%E1%83%9C%E1%83%98%E1%83%A8%E1%83%9C%E1%83%90/ 301
@@ -59,14 +59,20 @@
 /27055-hipertoniis-wamali-iaponuradd/ /27055-hipertoniis-wamali-iaponurad/ 301
 /27055-hipertoniis-wamali-iaponuradd /27055-hipertoniis-wamali-iaponurad/ 301
 /%E1%83%92%E1%83%90%E1%83%9C%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%9C%E1%83%94%E1%83%97-%E1%83%9D%E1%83%A1%E1%83%A2%E1%83%94%E1%83%9D%E1%83%A5%E1%83%9D%E1%83%9C%E1%83%93%E1%83%A0%E1%83%9D%E1%83%96/ /24978-ganikurnet-osteoqondrozisgan/ 301
+/%e1%83%92%e1%83%90%e1%83%9c%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%9c%e1%83%94%e1%83%97-%e1%83%9d%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9d%e1%83%a5%e1%83%9d%e1%83%9c%e1%83%93%e1%83%a0%e1%83%9d%e1%83%96/ /24978-ganikurnet-osteoqondrozisgan/ 301
 /%E1%83%92%E1%83%90%E1%83%9C%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%9C%E1%83%94%E1%83%97-%E1%83%9D%E1%83%A1%E1%83%A2%E1%83%94%E1%83%9D%E1%83%A5%E1%83%9D%E1%83%9C%E1%83%93%E1%83%A0%E1%83%9D%E1%83%96 /24978-ganikurnet-osteoqondrozisgan/ 301
+/%e1%83%92%e1%83%90%e1%83%9c%e1%83%98%e1%83%99%e1%83%a3%e1%83%a0%e1%83%9c%e1%83%94%e1%83%97-%e1%83%9d%e1%83%a1%e1%83%a2%e1%83%94%e1%83%9d%e1%83%a5%e1%83%9d%e1%83%9c%e1%83%93%e1%83%a0%e1%83%9d%e1%83%96 /24978-ganikurnet-osteoqondrozisgan/ 301
 /%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%95%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A1%E1%83%90%E1%83%A1%E1%83%A0%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%94%E1%83%9A%E1%83%98/ /8017-survilebis-asasrulebeli-locva/ 301
+/%e1%83%a1%e1%83%a3%e1%83%a0%e1%83%95%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a1%e1%83%90%e1%83%a1%e1%83%a0%e1%83%a3%e1%83%9a%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98/ /8017-survilebis-asasrulebeli-locva/ 301
 /%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%95%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A1%E1%83%90%E1%83%A1%E1%83%A0%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%94%E1%83%9A%E1%83%98 /8017-survilebis-asasrulebeli-locva/ 301
+/%e1%83%a1%e1%83%a3%e1%83%a0%e1%83%95%e1%83%98%e1%83%9a%e1%83%94%e1%83%91%e1%83%98%e1%83%a1-%e1%83%90%e1%83%a1%e1%83%90%e1%83%a1%e1%83%a0%e1%83%a3%e1%83%9a%e1%83%94%e1%83%91%e1%83%94%e1%83%9a%e1%83%98 /8017-survilebis-asasrulebeli-locva/ 301
 /6544-guram-dochanashvilis-frazebi-samoseli-pirveli/ /%E1%83%92%E1%83%A3%E1%83%A0%E1%83%90%E1%83%9B-%E1%83%93%E1%83%9D%E1%83%A9%E1%83%90%E1%83%9C%E1%83%90%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%A0%E1%83%90%E1%83%96%E1%83%94/ 301
 /6544-guram-dochanashvilis-frazebi-samoseli-pirveli /%E1%83%92%E1%83%A3%E1%83%A0%E1%83%90%E1%83%9B-%E1%83%93%E1%83%9D%E1%83%A9%E1%83%90%E1%83%9C%E1%83%90%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%A0%E1%83%90%E1%83%96%E1%83%94/ 301
 /3938-gayinuli-limoni-diabetis-simsivnis-da-simsuqnis-winaagmdeg/ /25325-gayine-limoni/ 301
 /3938-gayinuli-limoni-diabetis-simsivnis-da-simsuqnis-winaagmdeg /25325-gayine-limoni/ 301
 /%E1%83%99%E1%83%98%E1%83%91%E1%83%9D%E1%83%A1-%E1%83%A3%E1%83%AF%E1%83%A0%E1%83%94%E1%83%93%E1%83%94%E1%83%91%E1%83%98-%E1%83%99%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-42-%E1%83%A1%E1%83%90/ /2766-kibos-ujredebi-kvdeba-42-saatshi-50000-pacienti-ganikurna-am-receptit/ 301
+/%e1%83%99%e1%83%98%e1%83%91%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%af%e1%83%a0%e1%83%94%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%99%e1%83%95%e1%83%93%e1%83%94%e1%83%91%e1%83%90-42-%e1%83%a1%e1%83%90/ /2766-kibos-ujredebi-kvdeba-42-saatshi-50000-pacienti-ganikurna-am-receptit/ 301
 /%E1%83%99%E1%83%98%E1%83%91%E1%83%9D%E1%83%A1-%E1%83%A3%E1%83%AF%E1%83%A0%E1%83%94%E1%83%93%E1%83%94%E1%83%91%E1%83%98-%E1%83%99%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-42-%E1%83%A1%E1%83%90 /2766-kibos-ujredebi-kvdeba-42-saatshi-50000-pacienti-ganikurna-am-receptit/ 301
+/%e1%83%99%e1%83%98%e1%83%91%e1%83%9d%e1%83%a1-%e1%83%a3%e1%83%af%e1%83%a0%e1%83%94%e1%83%93%e1%83%94%e1%83%91%e1%83%98-%e1%83%99%e1%83%95%e1%83%93%e1%83%94%e1%83%91%e1%83%90-42-%e1%83%a1%e1%83%90 /2766-kibos-ujredebi-kvdeba-42-saatshi-50000-pacienti-ganikurna-am-receptit/ 301
 /trombisgan-damcavi-nayeni/ /12717-trombisgan-damcavi-nayeni/ 301
 /trombisgan-damcavi-nayeni /12717-trombisgan-damcavi-nayeni/ 301

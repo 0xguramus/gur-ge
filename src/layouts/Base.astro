@@ -50,6 +50,7 @@ const current = (href: string) => here === href ? 'page' : here.startsWith(href)
 html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+.feat>.feat-card:only-child{grid-column:1/-1}
 body>main{flex:1 0 auto;width:100%}
 img,svg,video,table{max-width:100%}
 body{margin:0;font-family:var(--font-body);line-height:1.75;font-size:17px}
@@ -57,7 +58,6 @@ a{color:var(--accent)}.prose a,.wx a{overflow-wrap:anywhere;text-underline-offse
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.feat>.feat-card:only-child{grid-column:1/-1}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 .wrap.wide{max-width:1120px}
 /* header: ჩამოსქროლვისას იმალება, უკან სქროლვისას ბრუნდება */

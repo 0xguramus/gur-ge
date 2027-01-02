@@ -50,7 +50,7 @@ const current = (href: string) => here === href ? 'page' : here.startsWith(href)
 html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-.feat>.feat-card:only-child{grid-column:1/-1}
+@media (min-width:700px){.feat>.feat-card:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 body>main{flex:1 0 auto;width:100%}
 img,svg,video,table{max-width:100%}
 body{margin:0;font-family:var(--font-body);line-height:1.75;font-size:17px}
